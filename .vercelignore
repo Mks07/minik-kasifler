@@ -3,4 +3,3 @@ tests
 *.md
 **/*.md
 README.txt
-data/*.ornek.js

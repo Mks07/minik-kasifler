@@ -1671,7 +1671,7 @@
     Game.pause(); $("pause-map").click(); o.push("bitmeden=" + !!kayit() + "/" + !!kart().querySelector(".lc-devam"));
     // 1. aşama bir yanlışla biter, süre azdır; 2. aşamada bir yanlış daha; haritaya çıkılır
     kart().click(); sakin();
-    function yanlis() { t.handleBubble(run.assign.filter(function (a) { return a.bubble !== t.dogruBalon() && a.bubble.state === "idle" && run.resolved.indexOf(a.bubble) < 0; })[0].bubble); }
+    function yanlis() { var d = t.dogruBalon(), h = run.assign.filter(function (a) { return a.bubble === d; })[0]; t.handleBubble(run.assign.filter(function (a) { return !(run.phase === 2 && a.token === h.token) && a.bubble !== t.dogruBalon() && a.bubble.state === "idle" && run.resolved.indexOf(a.bubble) < 0; })[0].bubble); }
     yanlis(); run.timeLeft = 20; coz(0);
     var puan = run.score, lim = run.timeLimit, k = kayit();
     o.push("kayit=" + [k.p, k.e, k.r, k.s === puan, k.z].join("/"));
@@ -3309,6 +3309,9 @@
   window.addEventListener("load", function () {
     var mode = location.hash.slice(1) || "test";
     if (mode === "test") {
+      // Tarayıcı profili koşular arasında kalır: önceki koşuların günlük süresi 1,5 saati doldurmasın
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf("minikKasifler") === 0) localStorage.removeItem(k); });
+      SaveData.setUser(null);
       // Telaffuz zorlanmaz: CONFIG.SPEECH_STAGE'in kendisi sınanır
       try { staticTests(); contentTests(); brickTests(); touchTests(); bubbleSpeedTests(); featureTests(); vineTests(); lockedTest(); LEVELS.forEach(function (_, i) { playLevel(i); }); oynaHayvan(); gradeTests(); screenTests(); newsTests(); teacherTests(); fireTests(); difficultyTests(); hardLevelTests(); livesTests(); respawnTests(); reviewTests(); checkpointTests(); kapiTests(); streakTests(); efektTests(); animTests(); kiyafetTests(); hayvanTests(); levelEndFxTests(); harfSigarTest(); harfYeriTest(); konusmaYokTest(); soruTurleriTests(); }
       catch (e) { log("ISTISNA " + e.stack); }

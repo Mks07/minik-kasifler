@@ -184,7 +184,7 @@
   var loginGrade = 2;        // açık olan öğrenci girişinin sınıfı
   var isOgretmen = false;    // Öğretmen girişi: sınırsız can, süre sınırı yok, her şey açık
 
-  // Bölümün başlangıç canı: Hoca 30; 5. bölümden sonra level.lives (buildLevels2); yoksa CONFIG.LIVES
+  // Bölümün başlangıç canı: Öğretmen sınırsız; 5. bölümden sonra level.lives (buildLevels2); yoksa CONFIG.LIVES
   function lives0(level) { return isOgretmen ? Infinity : ((level && level.lives) || C.LIVES || 3); }
 
   // ---------- Günlük oyun süresi ----------
@@ -2493,7 +2493,7 @@
 
   function endFight(result) {
     if (arena === 'sokak') { endSokak(result); return; }
-    var f = window.Fight.state, theme = (window.THEMES || [])[fightLevel] || {};
+    var f = window.Fight.state, theme = (window.THEMES || [])[fightLevel % Math.max(1, (window.THEMES || []).length)] || {};
     state = 'fightEnd';
     inputReset();
     UI.setFightMode(false);

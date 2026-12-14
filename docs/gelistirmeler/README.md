@@ -1,0 +1,21 @@
+# Geliştirme kayıtları
+
+Projenin değişiklik geçmişi buradadır. Süreç kuralları: kök `CLAUDE.md`.
+
+## Kayıt nasıl açılır
+
+1. İndeksteki son numaraya 1 ekle: `NNNN-kisa-ad.md` (4 hane, küçük harf, Türkçe karaktersiz, tireli).
+2. `SABLON.md` dosyasını kopyala ve doldur. Satır numarası, öğrenci adı ve şifre yazma.
+3. Aşağıdaki tabloya satır ekle (en yeni en altta).
+4. Şimdiki durumu anlatan belgeleri ayrıca güncelle; kayıt onların yerine geçmez.
+
+Gerekir: kod, veri biçimi ya da davranış değişikliği; toplu içerik değişikliği; yapı ve süreç değişikliği.
+Gerekmez: yazım düzeltmesi, tek kelimelik içerik düzeltmesi.
+
+Eski kaydın içeriği sonradan değiştirilmez; geçersiz kaldıysa durumuna "Yerine geçen: NNNN" yazılır.
+
+## İndeks
+
+| No | Tarih | Konu | Durum |
+|---|---|---|---|
+| [0001](0001-ikinci-sinif-oyunu.md) | 2026-12-14 | 2. sınıf oyunu: türetilme, içerik, Harfleri Topla, Öğretmen girişi | Tamamlandı |
