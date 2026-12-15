@@ -20,7 +20,7 @@ Testte gerçek öğrenci adı kullanılmaz: `__srv.uydur()` `data/students2.js` 
 
 | Konu | Sahneler |
 |---|---|
-| Ekranlar | `login`, `map`, `devam`, `devambitti`, `report` (2: sağa kaydırılmış), `menu`, `settings`, `pause`, `feedback`, `news` (yenilik satırı varken) |
+| Ekranlar | `login`, `map`, `devam`, `devambitti`, `report` (`-cok`: 24 öğrenci; `shot-3-report-cok`: tablo aşağı kaydırılmış) (2: sağa kaydırılmış), `menu`, `settings`, `pause`, `feedback`, `news` (yenilik satırı varken) |
 | Bölüm | `ground`, `tower`, `sky`, `brick`, `bonus`, `burger`, `big`, `checkpoint`, `checkpoint2`, `school`, `schoolopen`, `enter`, `flagjump`, `avatars` |
 | Sorular | `resim`, `dinle`, `harf`, `harfuzun` (en uzun kelime), `bosluk` (en uzun boşluk cümlesi), `uzunkelime` (en uzun kelimeler balonlarda; `-tr` Türkçeleri) |
 | Adem Hoca | `teacher`, `card` |

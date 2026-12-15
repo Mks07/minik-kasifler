@@ -3366,20 +3366,21 @@
     document.head.appendChild(noAnim);
     // Bölüm numarası haritadaki sıradır (3 = Z1). Sonda -dik: dik telefon gibi (döndürülmüş) çiz
     var m = mode.split("-"), idx = +m[1] - 1, sc = m[2];
-    if (m[3] === "dik") Ekran.force(true);
+    if (m.indexOf("dik") > 2) Ekran.force(true);
     if (sc === "login") { UI.showLogin("student", { grade: 2, label: "2. Sınıf", count: STUDENTS_2.length }); window.__r(Engine.ctx); return; }
     if (sc === "map") { UI.showMap({ unlocked: 6, stars: { 1: 3, 2: 2 } }, "DENEME", Grades.get().label, "", { devam: { 13: "2. aşama", 5: "Okul" } }); window.__r(Engine.ctx); return; }
     if (sc === "devam") { UI.showDevam({ ad: LEVELS[idx].name, dan: "2. aşamadan", yanlis: 2, color: THEMES[0].color }); window.__r(Engine.ctx); return; }
     if (sc === "devambitti") { UI.showGameOver({ reason: "lives", color: THEMES[0].color, devam: "2. aşamadan" }); window.__r(Engine.ctx); return; }
     if (sc === "report") {
       UI.showReport([2].map(function (g) {
-        return { grade: g, label: Grades.get(g).label, levels: Grades.get(g).levels, rows: [{ name: "ÖĞRENCİ BİR", listed: true,
+        return { grade: g, label: Grades.get(g).label, levels: Grades.get(g).levels, rows: Array.apply(null, Array(m.indexOf("cok") > 0 ? 24 : 1)).map(function (_, n) { return { name: "ÖĞRENCİ " + (n ? n + 1 : "BİR"), listed: true,
           data: { unlocked: 3, stars: { 1: 3, 2: 1 }, best: { 1: 900 }, plays: 4, wins: 2, mistakes: 3, falls: { 1: 2, 2: 1 },
           canavar: { 1: 3, 2: 2 }, sokak: { k: 4, y: 2 },
-          yanlis: { school: { n: 3, k: 1, lv: 1, t: "2026-12-01T10:00:00.000Z" }, week: { n: 1, k: 0, lv: 2, t: "2026-12-01T10:00:00.000Z" } } } }] };
+          yanlis: { school: { n: 3, k: 1, lv: 1, t: "2026-12-01T10:00:00.000Z" }, week: { n: 1, k: 0, lv: 2, t: "2026-12-01T10:00:00.000Z" } } } }; }) };
       }));
 
       if (idx) document.querySelector("#screen-report table").parentNode.scrollLeft = 760;
+      if (m.indexOf("cok") > 0 && idx === 2) document.querySelector("#screen-report table").parentNode.scrollTop = 400; // 3: aşağı kaydırılmış
       window.__r(Engine.ctx);
       return;
     }
