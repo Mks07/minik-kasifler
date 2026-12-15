@@ -47,7 +47,7 @@ Toplu içerik değişikliği tek kayıttır.
 | Ortak kayıt, veritabanı, sunucu, şifreler | `docs/ORTAK-KAYIT.md` | `api/kayit.js`, `js/birlestir.js`, `js/bulut.js` |
 | Sarmaşık | `docs/SARMASIK.md` | `js/vine.js`, `js/game.js` |
 | Kelime Canavarı dövüşü | `docs/KELIME-CANAVARI.md` | `js/fight.js`, `js/game.js` |
-| Sokak Kahramanı | `docs/SOKAK-KAHRAMANI.md` | `js/sokak.js`, `js/game.js` |
+| Sokak Kahramanı | `docs/SOKAK-KAHRAMANI.md` | `js/sokak.js`, `js/hareket.js`, `js/game.js` |
 | Arka plan sahnesi, ateş atan canavar | `docs/ARKAPLAN-VE-ATES.md` | `js/arkaplan.js`, `js/ates.js`, `js/grades.js` |
 | Görsel efekt, karakter canlandırması, bölüm sonu kutlaması | `docs/EFEKTLER.md` | `js/efekt.js`, `js/entities.js`, `js/ui.js` |
 | Kıyafet, evcil hayvan, hayvanın yardımı, Dolabım | `docs/KIYAFET-VE-HAYVAN.md` | `js/kiyafet.js`, `js/hayvan.js`, `js/entities.js`, `js/game.js`, `js/ui.js` |
@@ -86,6 +86,7 @@ Toplu içerik değişikliği tek kayıttır.
 | `js/telaffuz.js` | Ses tanıma (`Telaffuz`); bu oyunda kapalı |
 | `js/fight.js` | Kelime Canavarı: 10 seviyeli harf toplama dövüşü (`Fight`) |
 | `js/sokak.js` | Sokak Kahramanı: sokak, park, market, patron (`Sokak`) |
+| `js/hareket.js` | Sokak Kahramanı'nın dövüş hareketleri ve eklemli iskeleti (`Hareket`); iki sınıf oyununda aynı dosya |
 | `js/ui.js` | DOM ekranları, HUD, rapor (`UI`) |
 | `js/game.js` | Durum makinesi ve oyun kuralları (`Game`) |
 | `data/words2.js` | Temalar, kelimeler ve Adem Hoca'nın bilgileri (`THEMES_2`) |

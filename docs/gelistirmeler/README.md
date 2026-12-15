@@ -19,3 +19,4 @@ Eski kaydın içeriği sonradan değiştirilmez; geçersiz kaldıysa durumuna "Y
 | No | Tarih | Konu | Durum |
 |---|---|---|---|
 | [0001](0001-ikinci-sinif-oyunu.md) | 2026-12-14 | 2. sınıf oyunu: türetilme, içerik, Harfleri Topla, Öğretmen girişi | Tamamlandı |
+| [0002](0002-sokak-dovus-hareketleri.md) | 2026-12-15 | Sokak Kahramanı: yumruk ve tekme serileri, havaya kaldırma, rakiplerin birlikte saldırması, yere düşme (`js/hareket.js`) | Tamamlandı |

@@ -115,9 +115,10 @@ Klavye:
   Yürü      : sol / sağ ok ya da A, D
   Zıpla     : Boşluk, yukarı ok ya da W (uzun basınca daha yükseğe)
   Yumruk    : F, X ya da J (yalnız dövüş oyunlarında)
+  Tekme     : K ya da C (yalnız Sokak Kahramanı)
   Duraklat  : P ya da Esc
 Tablet, telefon, akıllı tahta:
-  ◀ ▶ yürür, ▲ zıplar, 👊 vurur, ❚❚ duraklatır.
+  ◀ ▶ yürür, ▲ zıplar, 👊 vurur, 🦶 tekme atar (Sokak Kahramanı), ❚❚ duraklatır.
   Ayarlar > "Dokunmatik butonları göster" ile gizlenebilir.
 Telefonda oyun hep yatay görünür; telefonu yan çevirin.
 Ayarlar'da ayrıca Ses, Müzik ve Efektler açılıp kapatılır.
@@ -163,6 +164,7 @@ Ayarlar'da ayrıca Ses, Müzik ve Efektler açılıp kapatılır.
   Market : "Can I have some milk, please?" Doğru yiyeceği al, can kazan.
   Patron : "I can jump!" derse korun, "I can't jump!" derse vur.
 - 15 can vardır. Can biterse bulunduğu yerden devam eder.
+- 👊 yumruk ve 🦶 tekme düğmeleri: art arda basınca seri vurur; rakipler de vurur, tekme yere düşürür.
 
 🎒 Dolabım:
 - Toplam yıldız arttıkça kıyafet ve evcil hayvan açılır. Yıldız harcanmaz.

@@ -29,7 +29,7 @@ Testte gerçek öğrenci adı kullanılmaz: `__srv.uydur()` `data/students2.js` 
 | Kıyafet, hayvan | `kiyafet`, `kiyafetkus`, `kiyafetbuyuk`, `kiyafettirman`, `kiyafetdans`, `hayvanlar`, `hayvan`, `yardim`, `yardimuzak`, `yardimharf` |
 | Dolap | `dolap`, `dolapson` |
 | Kelime Canavarı (N: seviye) | `fightmap`, `fightsel`, `fightintro`, `fight`, `fightuyari` |
-| Sokak Kahramanı | `sokakintro`, `sokak` (N. tur), `sokakyanlis`, `sokakpark` (N. tur), `sokakmarket` (2: yanlış), `sokakbaslik` (N. kısım), `sokakpatron` (1-6) |
+| Sokak Kahramanı | `sokakintro`, `sokak` (N. tur), `sokakyanlis`, `sokakpark` (N. tur), `sokakmarket` (2: yanlış), `sokakbaslik` (N. kısım), `sokakpatron` (1-6), `sokakhareket` (1-8 vuruşlar, 9 yere düştü, 10 rakip havada) |
 
 ## Çıktıyı okuma
 
@@ -51,7 +51,7 @@ hiçbir satırda `HATA` ya da `ISTISNA` olmaz, `konsol hatalari: 0`'dır. Başl�
 | `kontrol noktasi`, `dusunce donus`, `can kazanma` | düşünce dönüş, kontrol noktası, seriyle can |
 | `yanlis kelime`, `yanlis birlestir` | yanlış kelime kaydı, tekrarı, düşme sayısı |
 | `kelime canavari`, `... seviye`, `... oyun`, `... hoca` | dövüş kuralları; `oyun`: basit oyuncu her seviyeyi 60 canla oynar (`3:win/48sn/-0-0` = süre, kırmızıdan ve sıra hatasından giden can; toplam 15'i aşarsa seviye zordur) |
-| `sokak`, `sokak oyuncu`, `sokak sonrasi canavar` | dört kısım, hedefin tekliği, yanlış ve saldırı canı, basit oyuncunun süresi |
+| `sokak`, `sokak oyuncu`, `sokak sonrasi canavar` | dört kısım, hedefin tekliği, yanlış ve saldırı canı, dövüş hareketleri (`hareket` art arda ve havada vuruşlar, `kaldir` havaya kaldırma, `yere` rakibin tekmesiyle düşme, `birlikte` 3 ve 4 kişilik turda en çok saldıran), basit oyuncunun süresi |
 | `sunucu`, `istemci`, `cihaz *`, `toplu sifirlama` | `tests/sunucu.js` ile gerçek `api/kayit.js` ve bellekte Redis |
 | `hoca sunucu`, `hoca istemci` | "Öğretmen" adıyla giriş (ayrı şifre, sınırsız can, kayıt gönderilmez), öneri |
 | `gunluk sure`, `gunluk birlestir` | günlük süre sınırı |

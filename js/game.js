@@ -1930,7 +1930,7 @@
       inputReset();
       UI.showScreen(null);
       state = 'fight';
-      UI.setFightMode(true);
+      UI.setFightMode(true, arena === 'sokak');
       UI.setPlaying(true);
       return;
     }
@@ -2464,7 +2464,7 @@
     inputReset();
     UI.showScreen(null);
     state = 'fight';
-    UI.setFightMode(true);
+    UI.setFightMode(true, arena === 'sokak');
     UI.setPlaying(true);
   }
 
@@ -2473,7 +2473,7 @@
     if (inputFlag('pausePressed')) { pause(); return; }
     var I = window.Input || {};
     var A = arena === 'sokak' ? window.Sokak : window.Fight;
-    var r = A.update(dt, { left: !!I.left, right: !!I.right, jump: !!I.jump, jumpPressed: !!I.jumpPressed, punchPressed: !!I.punchPressed });
+    var r = A.update(dt, { left: !!I.left, right: !!I.right, jump: !!I.jump, jumpPressed: !!I.jumpPressed, punchPressed: !!I.punchPressed, kickPressed: !!I.kickPressed });
     A.takeEvents().forEach(function (e) {
       if (FIGHT_SOUNDS[e.type]) S(FIGHT_SOUNDS[e.type]);
       else if (e.type === 'kisim') { if (hasFn(window.SaveData, 'setSokak')) window.SaveData.setSokak(e.data, 0); S('gate'); }

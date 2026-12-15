@@ -39,6 +39,7 @@
 | 25 | `js/hayvan.js` | `Hayvan`; `World` (`update`, `updateEntering`, `respawnPlayer`, `drawPlayer`) sarmalar |
 | 26 | `js/telaffuz.js` | `Telaffuz` (bu oyunda kapalı) |
 | 27 | `js/fight.js` | `Fight` |
+| 27b | `js/hareket.js` | `Hareket`; `sokak.js`'ten önce |
 | 28 | `js/sokak.js` | `Sokak` |
 | 29 | `js/ui.js` | `UI` |
 | 30 | `js/game.js` | `Game`; `DOMContentLoaded`'da `Game.boot` |
