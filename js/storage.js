@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var PREFIXES = { 2: "minikKasifler.v1.sinif2.ogrenci." };
+  var PREFIXES = { 2: "minikKasifler.v1.sinif2.ogrenci.", 3: "minikKasifler.v1.sinif3.ogrenci." };
   var GUEST = "minikKasifler.v1.misafir";
   var SOUND_KEY = "minikKasifler.sound";
   var memory = {};   // localStorage kullanılamazsa burada tutulur

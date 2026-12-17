@@ -1,6 +1,7 @@
 # Minik Kaşifler
 
-2. sınıf İngilizce dersi için 2D platform oyunu. Saf HTML/CSS/JS ve canvas; derleme adımı yok.
+2. ve 3. sınıf İngilizce dersi için 2D platform oyunu. Saf HTML/CSS/JS ve canvas; derleme adımı yok.
+İki sınıf aynı oyunu, aynı linkte oynar; giriş düğmesi sınıfı seçer, kelime ve öğrenci listesi sınıfa göredir.
 `index.html` çift tıklanarak (`file://`) açılır. 6 tema, 17 bölüm (12 normal + tema 1-5'e birer zor bölüm). Her bölüm 3 aşamadır
 (Kelime Eşleştirme, Boşluk Doldurma, Harfleri Topla) ve okula girilerek biter.
 Oyun, 4. sınıf oyunu Kelime Koşusu'ndan türetildi; iki proje ayrıdır (`docs/gelistirmeler/0001-ikinci-sinif-oyunu.md`).
@@ -65,7 +66,7 @@ Toplu içerik değişikliği tek kayıttır.
 | `js/levels.js` | 16 kaynak harita, elle çizilmiş 15 satır |
 | `js/stages.js` | Haritayı 3 aşamalı yapar, balonları düzeltir |
 | `js/sky.js` | Gökyüzü katmanı, kırılır tuğlalar, okul alanı |
-| `js/grades.js` | 2. sınıf içeriği ve 17 bölüm (`Grades`) |
+| `js/grades.js` | 2. ve 3. sınıf içeriği, her sınıfa 17 bölüm (`Grades`) |
 | `js/birlestir.js` | Kayıt biçimi ve birleştirme (`Birlestir`); sunucuyla ortak |
 | `js/storage.js` | Kayıt (`SaveData`) |
 | `js/bulut.js` | Ortak kayıt istemcisi (`Bulut`) |
@@ -91,8 +92,9 @@ Toplu içerik değişikliği tek kayıttır.
 | `js/game.js` | Durum makinesi ve oyun kuralları (`Game`) |
 | `data/words2.js` | Temalar, kelimeler ve Adem Hoca'nın bilgileri (`THEMES_2`) |
 | `data/sentences2.js` | Boşluk doldurma cümleleri (`SENTENCES_2`) |
+| `data/words3.js`, `data/sentences3.js` | 3. sınıfın temaları, ipuçları ve cümleleri (`THEMES_3`, `SENTENCES_3`) |
 | `data/yenilikler.js` | Öğrencilere bölüme girince gösterilen yenilikler (`YENILIKLER`) |
-| `data/students2.js` | **Gizli**: gerçek öğrenci adları |
+| `data/students2.js`, `data/students3.js` | **Gizli**: gerçek öğrenci adları (3. sınıf boşsa giriş serbest) |
 | `tests/calistir.sh`, `tests/test.js`, `tests/sunucu.js`, `tests/ses.js`, `tests/degerlendir.pl` | Başsız Edge testi ve ekran görüntüsü |
 
 ## Değişmez kurallar
@@ -101,7 +103,7 @@ Toplu içerik değişikliği tek kayıttır.
   Tek istisna: `js/bulut.js` içindeki `/api/kayit` isteği. Oyun o istek olmadan da (`file://`) çalışır.
 - Betik sırası korunur. Yeni betik: `index.html` + `CONTRACT.md` + gerekiyorsa `js/game.js` içindeki `REQUIRED`.
 - `Storage` ve `Audio` global adı olarak kullanılmaz (tarayıcının yerleşik adları).
-- Tema id'leri `data/words2.js` ile `data/sentences2.js`'te aynıdır; tema sırası bölüm sırasıdır. Öğrenciler oynamaya başladıktan sonra
+- Tema id'leri `data/words<n>.js` ile `data/sentences<n>.js`'te aynıdır (n = 2, 3); tema sırası bölüm sırasıdır. Öğrenciler oynamaya başladıktan sonra
   sıra ve bölüm sayısı değişmez (kayıt bölüm id'siyle tutulur).
 - Cümle sıralama, telaffuz ve konuşma bu oyunda yoktur; açılması öğretmenin kararıdır (`docs/OYUN-AKISI.md`, "Kapalı aşamalar").
 - Gökyüzü isteğe bağlıdır: zorunlu hiçbir şey (balon, kapı, bayrak) gökyüzüne konmaz.
@@ -109,7 +111,7 @@ Toplu içerik değişikliği tek kayıttır.
 - Balonun dayanağı kırılır tuğla (`=`) olamaz.
 - Karakterler özgündür; var olan hiçbir oyunun karakterine benzemez.
 - Okul adı ve Türk bayrağı oranları değiştirilmez.
-- Öğrenci 7-8 yaşındadır: ekrandaki yazı kısa, kelime 12 harften uzun değil; soru kutusuna dokununca soru okunur (resim sorusu dışında).
+- Öğrenci 7-9 yaşındadır: ekrandaki yazı kısa, kelime 12 harften uzun değil; soru kutusuna dokununca soru okunur (resim sorusu dışında).
 - Arayüz metinleri ve belgeler Türkçe, dosyalar UTF-8.
 
 ## Gizlilik
@@ -117,7 +119,7 @@ Toplu içerik değişikliği tek kayıttır.
 - Şifreler hiçbir dosyaya yazılmaz; yalnız Vercel ortam değişkenindedir: `TEACHER_PASSWORD` (rapor) ve `OGRETMEN_PASSWORD`
   (oyunu deneme girişi). İkisi aynı olmamalıdır (`docs/ORTAK-KAYIT.md`).
 - Hiçbir MD'ye ya da `README.txt`'ye öğrenci adı ya da şifre yazma. Yalnız veri biçimini anlat.
-- `data/students2.js` dosyasını iş gerektirmedikçe okuma; okursan içeriğini ekrana ve belgeye taşıma.
+- `data/students2.js` ve `data/students3.js` dosyalarını iş gerektirmedikçe okuma; okursan içeriğini ekrana ve belgeye taşıma.
 - Oyun içi ekran görüntülerinde canavar etiketleri ad gösterir: projeye ya da belgeye koyma. Testler gerçek ad yerine uydurma ad kullanır.
 
 ## Belge kuralları

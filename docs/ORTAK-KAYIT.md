@@ -80,8 +80,9 @@ Kayıttaki `gun` alanı cihaz başına saniye tutar; birleştirmede aynı gün c
 
 ## Güvenlik ve gizlilik
 
-- Öğrencinin kodu `idFor`: "2-" + adın özeti. Ad veritabanına yazılmaz. Özet gizli değildir: adı bilen kodu hesaplar.
-- Sunucu yalnız `data/students2.js` içindeki öğrencileri kabul eder.
+- Öğrencinin kodu `idFor`: "2-" (3. sınıfta "3-") + adın özeti. Öğretmen'in kodu her sınıfta "2-"dir. Ad veritabanına yazılmaz. Özet gizli değildir: adı bilen kodu hesaplar.
+- Sunucu yalnız `data/students2.js` ve `data/students3.js` içindeki öğrencileri kabul eder. 3. sınıf listesi boşken giriş serbesttir
+  ama kayıt yalnız o cihazda kalır (sunucu listede olmayanı 404 ile geri çevirir, giriş yine olur).
 - Toplu sıfırlama (`resetAll`): listedeki herkesin epoch'u artar, liste dışı kayıtlar silinir. Raporda iki onay ister.
 - PIN yoktur: başkasının adıyla girilebilir, sahte ilerleme eklenebilir; ama var olan ilerleme silinemez.
 - Rapor ve sıfırlama öğretmen şifresi ister; IP başına 10 dakikada 10 yanlış deneme.

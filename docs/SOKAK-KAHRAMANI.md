@@ -1,7 +1,8 @@
 # Sokak Kahramanı (dinlediğini ve okuduğunu anlama dövüşü)
 
 Kod: `js/sokak.js` (`Sokak`: sahne, kurallar, çizim), `js/game.js` (`startSokak`, `endSokak`, `arena`). İmza: `CONTRACT.md`.
-Cümleler 2. sınıfın kelime ve kalıplarıyladır.
+Cümleler 2. sınıfın kelime ve kalıplarıyladır. 3. sınıfta yalnız marketin yiyecekleri değişir (`YIYECEK_3`, `marketTurlari`
+sınıfa göre seçer); kıyafet ve görünüş karakterin üstüne çizildiği için iki sınıfta aynıdır (kalıpları 3. sınıf programında da vardır).
 
 Tek bölüm, art arda 4 kısım (`KISIM`, `s.kisimlar`); turlar tek listededir (`s.turlar`, `tip`: sokak, park, market, patron). Aşama: `yol`, `dovus`, `market`, `patron`.
 

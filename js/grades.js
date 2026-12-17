@@ -1,11 +1,10 @@
-// Sınıf (window.Grades): 2. sınıfın içeriğini oyuna bağlar; tek sınıf vardır.
+// Sınıf (window.Grades): 2. ve 3. sınıfın içeriğini oyuna bağlar. İki sınıf aynı oyunu, kendi kelime, öğrenci ve kayıtlarıyla oynar.
 // set(g), THEMES / SENTENCES / LEVELS globallerini sınıfın verisiyle kurar (dosya yüklenince çağrılır); oyun kodu hep bu globalleri okur.
 // sky.js'ten sonra yüklenir: bölümler js/levels.js'teki 16 kaynak haritayı (3 aşamalı, gökyüzülü) kullanır.
 (function () {
   "use strict";
 
   var KAYNAK = window.LEVELS || []; // kaynak haritalar (themeId'leri kullanılmaz)
-  var TEMALAR = window.THEMES_2 || [];
 
   // öğretmenin yeri: her aşamada düz bir sütun seçilir, oraya WIDEN sütun düz alan eklenir ve ortasına,
   // yerden RISE satır yukarıya 3 karoluk bulut ("-") konur. Eklenen alan sayesinde balon, tuğla, hamburger ve
@@ -203,11 +202,11 @@
     return lv;
   }
 
-  // Tema başına 2 bölüm (6 tema: id 1-12; lv.bolum 1 | 2). Kaynak harita yetmezse en zor 4 haritadan uzatılarak devam eder
+  // Tema başına 2 bölüm (her sınıfta 6 tema; TEMALAR sınıfın temaları: id 1-12; lv.bolum 1 | 2). Kaynak harita yetmezse en zor 4 haritadan uzatılarak devam eder
   // (her aşama bir önceki bölümünkinden kısa olmasın). Tema 1-5'in ardına birer zor bölüm (id 12+k) girer:
   // harita sırası 1,2,Z1,3,4,Z2,...,9,10,Z5,11,12. Zorluk, sahne ve müzik haritadaki sıraya (p) göredir;
   // normal bölümler kendi aralarında azalmadan zorlaşır, zor bölüm kendinden sonraki normal bölümden biraz zordur.
-  function buildLevels2() {
+  function buildLevels(TEMALAR) {
     var out = [];
     if (!KAYNAK.length) return out;
     var prevW = null, normal = [];
@@ -218,7 +217,7 @@
         if (!src) return;
         var lv = copyLevel(src);
         lv.id = i + 1;
-        lv.bolum = k + 1; // önce bu gruptaki kelimeler sorulur (data/words2.js, b)
+        lv.bolum = k + 1; // önce bu gruptaki kelimeler sorulur (data/words2.js, data/words3.js; b)
         lv.themeId = t.id;
         lv.name = t.title + " " + (k + 1);
         lv.label = String(lv.id);
@@ -311,21 +310,23 @@
     return u > lv.after || (st[lv.after] || st[String(lv.after)] || 0) >= 1;
   }
 
-  var OGR = window.STUDENTS_2 || [];
+  // Sınıfın verisi: n = 2 | 3 (data/words<n>.js, sentences<n>.js, students<n>.js)
+  function sinif(n) {
+    var ogr = window["STUDENTS_" + n] || [];
+    return {
+      grade: n, label: n + ". Sınıf", teacher: true,
+      openLogin: !ogr.length, // liste boşsa her ad girebilir
+      byNumber: ogr.length > 0 && ogr.every(function (s) { return /^\d+$/.test(String(s)); }), // numara ile giriş
+      themes: window["THEMES_" + n] || [], sentences: window["SENTENCES_" + n] || {}, levels: buildLevels(window["THEMES_" + n] || []),
+      students: ogr, genders: window["STUDENT_GENDERS_" + n] || {}, enemies: window["ENEMY_NAMES_" + n] || []
+    };
+  }
 
-  var DATA = {
-    2: {
-      grade: 2, label: "2. Sınıf", teacher: true,
-      openLogin: !OGR.length, // liste boşsa her ad girebilir
-      byNumber: OGR.length > 0 && OGR.every(function (s) { return /^\d+$/.test(String(s)); }), // numara ile giriş
-      themes: TEMALAR, sentences: window.SENTENCES_2 || {}, levels: buildLevels2(),
-      students: OGR, genders: window.STUDENT_GENDERS_2 || {}, enemies: window.ENEMY_NAMES_2 || []
-    }
-  };
+  var DATA = { 2: sinif(2), 3: sinif(3) };
   var current = 2;
 
   window.Grades = {
-    list: [2],
+    list: [2, 3],
     get: function (g) { return DATA[g || current] || DATA[2]; },
     set: function (g) {
       current = DATA[g] ? +g : 2;

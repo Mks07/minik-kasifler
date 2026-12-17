@@ -21,3 +21,4 @@ Eski kaydın içeriği sonradan değiştirilmez; geçersiz kaldıysa durumuna "Y
 | [0001](0001-ikinci-sinif-oyunu.md) | 2026-12-14 | 2. sınıf oyunu: türetilme, içerik, Harfleri Topla, Öğretmen girişi | Tamamlandı |
 | [0002](0002-sokak-dovus-hareketleri.md) | 2026-12-15 | Sokak Kahramanı: yumruk ve tekme serileri, havaya kaldırma, rakiplerin birlikte saldırması, yere düşme (`js/hareket.js`) | Tamamlandı |
 | [0003](0003-rapor-telefonda-kaymiyor.md) | 2026-12-15 | Öğrenci raporu yatay telefonda kaymıyordu: tabloya yer kalmıyordu | Tamamlandı |
+| [0004](0004-ucuncu-sinif.md) | 2026-12-17 | 3. sınıf aynı linkte: MEB 3. sınıf kelimeleri, ayrı giriş, kayıt, sunucu kodu ve rapor sekmesi | Tamamlandı |

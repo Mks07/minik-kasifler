@@ -3,7 +3,7 @@
   "use strict";
   var T = window.CONFIG.TILE;
   // Sabit metin: toUpperCase i/İ sorununa yol açmasın
-  var SCHOOL_NAMES = { 2: "AZİMLİ İLKOKULU" };
+  var SCHOOL_NAMES = { 2: "AZİMLİ İLKOKULU", 3: "AZİMLİ İLKOKULU" };
   function schoolName() { return SCHOOL_NAMES[window.Grades ? window.Grades.current : 2] || SCHOOL_NAMES[2]; }
   var RED = "#E30A17";
 

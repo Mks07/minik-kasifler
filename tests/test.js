@@ -152,11 +152,12 @@
   }
 
   // words2.js / sentences2.js / grades.js uyumu: oyun uyumsuz soruyu sessizce elediği için burada yakalanır
-  function contentTests() {
+  function contentTests(onek) {
+    var yaz = function (s) { log((onek || "") + s); }; // 3. sınıf: "3.sinif " önekiyle
     var usable = {};
     THEMES.forEach(function (t) {
       var S = (window.SENTENCES || {})[t.id], bad = [], en = {}, tr = {}, ans = {};
-      if (!S) { log("HATA icerik " + t.id + ": sentences2.js'te tema yok"); return; }
+      if (!S) { yaz("HATA icerik " + t.id + ": sentences2.js'te tema yok"); return; }
       var gr = { 1: 0, 2: 0 }, hk = { 1: 0, 2: 0 }, resim = { 1: 0, 2: 0 };
       t.words.forEach(function (w) {
         if (w.b !== 1 && w.b !== 2) bad.push("b yok: " + w.en);
@@ -189,10 +190,10 @@
         if (!f.tr) bad.push("ceviri yok: " + f.s);
       });
       usable[t.id] = { fill: S.fill.length, harf: hk };
-      log((bad.length ? "HATA icerik " + t.id + ": " + bad.join(" | ") : "icerik " + t.id + ": ok " + t.words.length + " (" + gr[1] + "+" + gr[2] + ") fill=" + S.fill.length + " harf=" + hk[1] + "+" + hk[2] + " resim=" + resim[1] + "+" + resim[2]));
+      yaz((bad.length ? "HATA icerik " + t.id + ": " + bad.join(" | ") : "icerik " + t.id + ": ok " + t.words.length + " (" + gr[1] + "+" + gr[2] + ") fill=" + S.fill.length + " harf=" + hk[1] + "+" + hk[2] + " resim=" + resim[1] + "+" + resim[2]));
     });
     Object.keys(window.SENTENCES || {}).forEach(function (k) {
-      if (!THEMES.some(function (t) { return t.id === k; })) log("HATA icerik: sentences2.js'te fazla tema " + k);
+      if (!THEMES.some(function (t) { return t.id === k; })) yaz("HATA icerik: sentences2.js'te fazla tema " + k);
     });
     var lb = [];
     LEVELS.forEach(function (lv) {
@@ -211,9 +212,9 @@
       if (uy.length < lv.harfCount) lb.push("B" + lv.id + " harf kelimesi az " + uy.length);
       if (lv.bolum && uy.filter(function (w) { return w.b === lv.bolum; }).length < 2) lb.push("B" + lv.id + " grubun harf kelimesi az");
     });
-    log((lb.length ? "HATA icerik bolumler: " + lb.join(" | ") : "icerik bolumler: ok"));
-    log("can sabiti: " + CONFIG.LIVES);
-    log("can gec: " + CONFIG.LIVES_LATE + " " + CONFIG.LIVES_LATE_FROM + " orta: " + CONFIG.LIVES_MID + " " + CONFIG.LIVES_MID_FROM);
+    yaz((lb.length ? "HATA icerik bolumler: " + lb.join(" | ") : "icerik bolumler: ok"));
+    yaz("can sabiti: " + CONFIG.LIVES);
+    yaz("can gec: " + CONFIG.LIVES_LATE + " " + CONFIG.LIVES_LATE_FROM + " orta: " + CONFIG.LIVES_MID + " " + CONFIG.LIVES_MID_FROM);
   }
 
   function brickTests() {
@@ -450,7 +451,7 @@
   }
   function step(n) { for (var i = 0; i < n; i++) { if (Game.state === "teacher" && !window.__keepCard) Game.closeTeacher(); if (Game.state === "news") Game.closeNews(); window.__u(DT); I.endFrame(); } }
   // secim: kıyafet ve hayvan takılı oynanır (oynaHayvan); her balondan sonra ve okul sahnesinde çizilir
-  function playLevel(i, secim) {
+  function playLevel(i, secim, onek) {
     if (secim) Kiyafet.sec(secim);
     var gun = SaveData.load().gun; // giriş yapmış öğrenci günlük süreyi doldurup çıkışa düşmesin: oynanan süre sonda geri alınır
     Game.startLevel(i);
@@ -483,7 +484,7 @@
     }
     I.reset();
     var gd = SaveData.load(); gd.gun = gun; SaveData.save(gd);
-    log("oyna" + (secim ? " hayvan" : "") + " B" + LEVELS[i].label + ": son=" + Game.state + " yanlis=" + errors + " kafaVurulamayan=" + jumpFail + " giris@" + entered + " sure=" + (f - entered) + " kare, zaman durdu=" + (run.timeLeft === t0) + " can=" + run.lives +
+    log((onek || "") + "oyna" + (secim ? " hayvan" : "") + " B" + LEVELS[i].label + ": son=" + Game.state + " yanlis=" + errors + " kafaVurulamayan=" + jumpFail + " giris@" + entered + " sure=" + (f - entered) + " kare, zaman durdu=" + (run.timeLeft === t0) + " can=" + run.lives +
       (secim ? " hayvan=" + (w.hayvan ? w.hayvan.tur + "/" + (w.hayvan === hv && hv.tur === secim.hayvan && giyili(w.player, secim)) : "yok") : ""));
   }
   function lockedTest() {
@@ -518,8 +519,8 @@
     }
     function report() { Game._test.showReport(); }
     log("sifre: oyunda=" + ("ADMIN_PASSWORD" in window) + " dosyadan=" + admin("deneme") + "/" + /internetteki sitede/.test($("admin-error").textContent) + " bos=" + admin(""));
-    // Tek sınıf: eski sınıfların düğmesi, sekmesi ve verisi yok
-    log("tek sinif: list=" + Grades.list.join() + " get=" + [5, 4, 2, undefined].map(function (g) { return Grades.get(g).grade; }).join() +
+    // 2. ve 3. sınıf: eski oyunun (4., 5. sınıf) düğmesi, sekmesi ve verisi yok
+    log("siniflar: list=" + Grades.list.join() + " get=" + [5, 4, 2, undefined].map(function (g) { return Grades.get(g).grade; }).join() +
       " eski dugme=" + ["menu-student5", "menu-student4", "report-tab5", "report-tab4"].filter($).length + " eski veri=" + ["THEMES_4", "SENTENCES_4", "STUDENTS", "STUDENTS_4", "KONUSMA_4", "KONUSMA_2", "AVATARS_5"].filter(function (k) { return k in window; }).length);
     $("menu-student2").click();
     log("giris basligi: " + $("student-title").textContent + " / " + $("menu-student2").textContent + " / " + document.title);
@@ -3348,6 +3349,36 @@
     document.body.appendChild(pre);
   }
 
+  // 3. sınıf: kendi içeriği, 17 bölümü, girişi, kaydı ve sunucu kodu; 2. sınıfa dokunmaz
+  function ucuncuSinifTests() {
+    var $ = function (id) { return document.getElementById(id); }, B = Birlestir, o = [];
+    Grades.set(3);
+    contentTests("3.sinif ");
+    LEVELS.forEach(function (_, i) { playLevel(i, null, "3.sinif "); });
+    Grades.set(2);
+    var d3 = Grades.get(3);
+    o.push("veri=" + d3.grade + "/" + d3.label + "/" + d3.themes.length + "/" + d3.levels.length + "/" + d3.levels[0].themeId + " ayri bolum=" + (d3.levels[0] !== Grades.get(2).levels[0]) +
+      " ikinci=" + Grades.get(2).levels[0].themeId + " liste=" + Grades.list.join());
+    $("menu-student3").click();
+    o.push("giris=" + UI.currentScreen + "/" + $("student-title").textContent + "/" + !$("student-note").classList.contains("hidden"));
+    $("student-name").value = "deneme üç";
+    $("student-form").dispatchEvent(new Event("submit", { cancelable: true }));
+    var gir = function () {
+      o.push("harita=" + UI.currentScreen + " sinif=" + Grades.current + " tema=" + LEVELS[0].themeId + " kart=" + document.querySelectorAll("#map-grid .level-card").length +
+        " ad=" + SaveData.getUser() + " anahtar=" + (localStorage.getItem("minikKasifler.v1.sinif3.ogrenci.DENEME ÜÇ") !== null) + "/" + (localStorage.getItem("minikKasifler.v1.sinif2.ogrenci.DENEME ÜÇ") !== null) +
+        " kod=" + B.idFor("DENEME ÜÇ", 3).slice(0, 2) + "/" + B.idFor("DENEME ÜÇ", 2).slice(0, 2) + " hoca kodu=" + (B.idFor(B.OGRETMEN_NAME, 3) === B.idFor(B.OGRETMEN_NAME, 2)) +
+        " okul=" + (window.Entities && Entities.schoolName ? Entities.schoolName() : "-"));
+      $("map-back").click();
+      o.push("cikis=" + UI.currentScreen + " sinif=" + Grades.current + " tema=" + LEVELS[0].themeId);
+      SaveData.removeUser("DENEME ÜÇ", 3);
+      log("3. sinif: " + o.join(" "));
+    };
+    // Zamanlayıcı yok (--dump-dom bekleyen zamanlayıcıyı beklemez): sahte sunucu sözlerle çalışır, birkaç tur beklemek yeter
+    var p = Promise.resolve();
+    for (var k = 0; k < 30; k++) p = p.then(function () {});
+    return p.then(gir);
+  }
+
   window.addEventListener("load", function () {
     var mode = location.hash.slice(1) || "test";
     if (mode === "test") {
@@ -3357,7 +3388,7 @@
       // Telaffuz zorlanmaz: CONFIG.SPEECH_STAGE'in kendisi sınanır
       try { staticTests(); contentTests(); brickTests(); touchTests(); bubbleSpeedTests(); featureTests(); vineTests(); lockedTest(); LEVELS.forEach(function (_, i) { playLevel(i); }); oynaHayvan(); gradeTests(); screenTests(); newsTests(); teacherTests(); fireTests(); difficultyTests(); hardLevelTests(); livesTests(); respawnTests(); reviewTests(); checkpointTests(); kapiTests(); streakTests(); efektTests(); animTests(); kiyafetTests(); hayvanTests(); levelEndFxTests(); harfSigarTest(); harfYeriTest(); konusmaYokTest(); soruTurleriTests(); }
       catch (e) { log("ISTISNA " + e.stack); }
-      readTests().then(cloudTests).then(deviceTests).then(hocaTests).then(dolapServerTest).then(fightTests).then(sokakTests).then(dolapTests).then(devamTests).then(finish, function (e) { log("ISTISNA bulut " + e.stack); finish(); });
+      readTests().then(cloudTests).then(deviceTests).then(hocaTests).then(dolapServerTest).then(fightTests).then(sokakTests).then(dolapTests).then(devamTests).then(ucuncuSinifTests).then(finish, function (e) { log("ISTISNA bulut " + e.stack); finish(); });
       return;
     }
     // ekran görüntüleri: shot-<bölüm>-<sahne>

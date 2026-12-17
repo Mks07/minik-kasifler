@@ -19,6 +19,24 @@ kalıplarından alınır. Yazım: Türkiye.
 | 5 | g2home | Evimiz ve Hayvanlar (Homes and Houses) | 9-10, Z5 | evin bölümleri ve eşyalar | hayvanlar |
 | 6 | g2food | Yiyecekler (Life in the City and the World) | 11-12 | meyve ve sebze | öbür yiyecek ve içecekler |
 
+### 3. sınıf (`data/words3.js`, `data/sentences3.js`)
+
+Kaynak: aynı program, 3. sınıf temaları: https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/4
+(adresteki sayı sınıftan bir fazladır). Kelimeler temanın "İçerik Çerçevesi" listesindendir. Millî bayramlar, "Turkish" dersi ve "turkey"
+alınmadı (Türkiye ile ilgili kelime konmaz). Biçim ve kurallar 2. sınıfınkiyle aynıdır (`THEMES_3`, `SENTENCES_3`).
+
+| Sıra | id | Tema | Bölümler | 1. bölümün kelimeleri (`b: 1`) | 2. bölümün kelimeleri (`b: 2`) |
+|---|---|---|---|---|---|
+| 1 | g3school | Okul Hayatı (School Life) | 1-2, Z1 | okuldaki kişiler ve yerler | aylar, doğum günü |
+| 2 | g3class | Sınıf Hayatı (Classroom Life) | 3-4, Z2 | sınıf eşyaları ve araçları | dersler, 20-50 sayıları, renkler |
+| 3 | g3personal | Kişisel Hayat (Personal Life) | 5-6, Z3 | vücut, saç, kişiyi anlatan sıfatlar | hava, kıyafet, takı |
+| 4 | g3family | Aile Hayatı (Family Life) | 7-8, Z4 | aile bireyleri | günlük işler, ev işleri, hobiler |
+| 5 | g3home | Köy ve Çiftlik (Homes & Houses & The Neighbourhood) | 9-10, Z5 | çiftlik hayvanları | köy, tarla ve çiftlik işleri |
+| 6 | g3food | Yemek ve Lokanta (Life in the City & The World) | 11-12 | öğünler ve yiyecekler | dışarıda yemek |
+
+Aynı kelime iki temada farklı anlamla geçebilir (g3home `water` sulamak, `milk` sağmak; g3food `water` su, `milk` süt): çeldirici yalnız aynı
+temadan geldiği için karışmaz.
+
 Zor bölüm temasının bütün kelimelerini sorar. Bölümler, soru sayıları ve zorluk eğrisi: `docs/HARITA-VE-FIZIK.md`, "Bölümler ve zorluk".
 
 ## THEMES_2 (`data/words2.js`)
@@ -46,6 +64,10 @@ Zor bölüm temasının bütün kelimelerini sorar. Bölümler, soru sayıları 
 | `STUDENTS_2` | ad dizisi, büyük harf, tekrarsız. Yalnız bu adlar girebilir |
 | `STUDENT_GENDERS_2` | ad -> `"kiz"` / `"erkek"`; yazılmayan nötr avatar alır (`makeAvatar`) |
 | `ENEMY_NAMES_2` | canavar adları; öğrenci listesinden türetilir, canavar sayısını belirler |
+
+`data/students3.js` aynı biçimdedir (`STUDENTS_3`, `STUDENT_GENDERS_3`, `ENEMY_NAMES_3`). `STUDENTS_3` boşken 3. sınıf girişi serbesttir:
+her ad girer, kayıt yalnız o cihazdadır ve rapora düşmez. Liste doldurulunca öğrenciler listedeki adla yeniden başlar.
+Yerel kayıt anahtarı sınıfa göredir: `minikKasifler.v1.sinif2.ogrenci.<ad>`, `minikKasifler.v1.sinif3.ogrenci.<ad>`.
 
 Sunucu öğrenci listesini aynı dosyadan okur: adın yazımı değişirse kod da değişir, eski kayıt görünmez olur.
 
@@ -92,7 +114,7 @@ id'leri de kayar (`normal.length + k`).
 
 ## Rapor
 
-`showReport` (`js/game.js`) öğrencilerin kaydını `SaveData.loadUser` ile okur; `UI.showReport` sekmeleri ("2. Sınıf", "💬 Öneriler"),
+`showReport` (`js/game.js`) öğrencilerin kaydını `SaveData.loadUser` ile okur; `UI.showReport` sekmeleri ("2. Sınıf", "3. Sınıf", "💬 Öneriler"),
 `renderReport` tabloyu kurar, `summarize` toplar.
 - Sütunlar: Öğrenci, Bitirdiği bölüm, Yıldız, Toplam puan, Deneme, Yanlış, Düşme, Zorlandığı kelimeler, Kelime Canavarı, Sokak Kahramanı,
   Son oynama, Cihaz, sonra haritadaki sırayla bölümler (`label`; zor bölümün başlığı sarı, `.lv-hard`).

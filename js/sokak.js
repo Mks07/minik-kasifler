@@ -56,7 +56,7 @@
   var SAC = ["#3b2417", "#1f1f2b", "#6B3A1E"], SARI = "#F5C542"; // sarı yalnız "blonde"
 
   // ---------- Kısım 3: market. grup: resmi karışabilecekler aynı rafta olmaz; cogul: "those are ..."
-  var YIYECEK = {
+  var YIYECEK_2 = {
     bread: { en: "some bread", tr: "ekmek", e: "🍞" }, water: { en: "some water", tr: "su", e: "💧" },
     milk: { en: "some milk", tr: "süt", e: "🥛" }, grapes: { en: "some grapes", tr: "üzüm", e: "🍇", cogul: true },
     fish: { en: "some fish", tr: "balık", e: "🐟" }, banana: { en: "a banana", tr: "muz", e: "🍌" },
@@ -64,6 +64,17 @@
     tea: { en: "some tea", tr: "çay", e: "🍵", grup: "sicak" }, coffee: { en: "some coffee", tr: "kahve", e: "☕", grup: "sicak" },
     apple: { en: "an apple", tr: "elma", e: "🍎" }, egg: { en: "an egg", tr: "yumurta", e: "🥚" }, pear: { en: "a pear", tr: "armut", e: "🍐" }
   };
+  // 3. sınıf marketi: data/words3.js "Yemek ve Lokanta" ve "Köy ve Çiftlik" kelimeleri. kase: çorba ile pilav aynı rafta olmaz
+  var YIYECEK_3 = {
+    bread: { en: "some bread", tr: "ekmek", e: "🍞" }, water: { en: "some water", tr: "su", e: "💧" },
+    milk: { en: "some milk", tr: "süt", e: "🥛" }, juice: { en: "some juice", tr: "meyve suyu", e: "🧃" },
+    cheese: { en: "some cheese", tr: "peynir", e: "🧀" }, butter: { en: "some butter", tr: "tereyağı", e: "🧈" },
+    olives: { en: "some olives", tr: "zeytin", e: "🫒", cogul: true }, salad: { en: "some salad", tr: "salata", e: "🥗" },
+    soup: { en: "some soup", tr: "çorba", e: "🍲", grup: "kase" }, rice: { en: "some rice", tr: "pilav", e: "🍚", grup: "kase" },
+    sandwich: { en: "a sandwich", tr: "sandviç", e: "🥪" }, pancake: { en: "a pancake", tr: "krep", e: "🥞" },
+    tea: { en: "some tea", tr: "çay", e: "🍵" }, egg: { en: "an egg", tr: "yumurta", e: "🥚" }
+  };
+  var YIYECEK = YIYECEK_2; // marketTurlari sınıfa göre seçer
   var SIPARIS = [1, 1, 2, 2], RAF = 5, FIYAT = 5; // siparişteki yiyecek sayısı; raftaki yiyecek; bir yiyeceğin parası
 
   // ---------- Kısım 4: patron
@@ -152,6 +163,7 @@
   }
 
   function marketTurlari() {
+    YIYECEK = window.Grades && window.Grades.current === 3 ? YIYECEK_3 : YIYECEK_2;
     var sira = karistir(Object.keys(YIYECEK)), k = 0;
     return SIPARIS.map(function (n) {
       var istek = [], raf, grup = {};
@@ -1202,6 +1214,6 @@
     // Test: rakipler saldırmaz
     _calm: function () { if (s) s.saldirT = 1e9; },
     _tarif: tarif, _tarifTr: tarifTr, _adi: adi,
-    GROUND: GROUND, HITS: HITS, ESYA: ESYA, RENK: RENK, KISIM: KISIM, YIYECEK: YIYECEK, GORUNUS: GORUNUS, PATRON_CAN: PATRON_CAN, FIYAT: FIYAT, _cevap: cevap
+    GROUND: GROUND, HITS: HITS, ESYA: ESYA, RENK: RENK, KISIM: KISIM, YIYECEK: YIYECEK_2, YIYECEK_3: YIYECEK_3, GORUNUS: GORUNUS, PATRON_CAN: PATRON_CAN, FIYAT: FIYAT, _cevap: cevap
   };
 })();

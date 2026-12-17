@@ -23,7 +23,7 @@ if [ "$1" = ses ]; then
   [ -s "$OUT/sonuc.txt" ] || { echo "SONUÇ YOK: $OUT/ses.log dosyasına bakın"; exit 1; }
   perl "$DIR/degerlendir.pl" ses "$OUT/sonuc.txt"; exit $?
 elif [ "$1" = test ]; then
-  timeout 400 "$EDGE" "${OPT[@]}" --timeout=300000 --dump-dom "$URL#test" 2>/dev/null > "$OUT/dom.html"
+  timeout 800 "$EDGE" "${OPT[@]}" --timeout=600000 --dump-dom "$URL#test" 2>/dev/null > "$OUT/dom.html"
   perl -0ne 'print "$1\n" if /<pre id="SONUC">(.*?)<\/pre>/s' "$OUT/dom.html" | tee "$OUT/sonuc.txt"
   [ -s "$OUT/sonuc.txt" ] || { echo "SONUÇ YOK: $OUT/dom.html dosyasına bakın"; exit 1; }
   perl "$DIR/degerlendir.pl" test "$OUT/sonuc.txt"; exit $?

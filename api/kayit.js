@@ -60,8 +60,11 @@ function lists() {
   if (cache) return cache;
   var w = {};
   new Function("window", fs.readFileSync(path.join(__dirname, "..", "data", "students2.js"), "utf8"))(w);
+  new Function("window", fs.readFileSync(path.join(__dirname, "..", "data", "students3.js"), "utf8"))(w);
   var ids = {};
-  (w.STUDENTS_2 || []).forEach(function (n) { ids[B.idFor(n, 2)] = true; });
+  [2, 3].forEach(function (g) {
+    (w["STUDENTS_" + g] || []).forEach(function (n) { ids[B.idFor(n, g)] = true; });
+  });
   cache = { ids: ids };
   return cache;
 }

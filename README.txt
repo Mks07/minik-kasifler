@@ -1,9 +1,11 @@
 MİNİK KAŞİFLER — Öğretmen Kılavuzu
 ==================================
 
-2. sınıf İngilizce dersi için kelime oyunu. Öğrenci koşar, zıplar, doğru kelimeyi
-bulur ve okula girer. Konular MEB'in 2. sınıf İngilizce temalarındandır:
-https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/3
+2. ve 3. sınıf İngilizce dersi için kelime oyunu. Öğrenci koşar, zıplar, doğru kelimeyi
+bulur ve okula girer. Konular MEB'in 2. ve 3. sınıf İngilizce temalarındandır:
+https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/3 (2. sınıf)
+https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/4 (3. sınıf)
+İki sınıf aynı oyunu oynar; yalnız kelimeler, öğrenci listesi ve kayıtlar ayrıdır.
 Kurulum gerektirmez.
 
 İçindekiler: 1 Oyunu açma · 2 Girişler · 3 Oyun nasıl oynanır · 4 Tuşlar ·
@@ -24,8 +26,10 @@ Kurulum gerektirmez.
 
 2) GİRİŞLER
 -----------
-Öğrenci girişi ("🎒 2. Sınıf Öğrenci Girişi"):
-- Öğrenci adını yazar. Yalnız listedeki adlar girebilir (data/students2.js);
+Öğrenci girişi ("🎒 2. Sınıf Öğrenci Girişi" ya da "🎒 3. Sınıf Öğrenci Girişi"):
+- Öğrenci adını yazar. Yalnız listedeki adlar girebilir (2. sınıf data/students2.js,
+  3. sınıf data/students3.js). 3. sınıf listesi boşken her ad girer, ama kayıt yalnız
+  o cihazda kalır ve rapora düşmez: listeyi doldurunca rapor da dolmaya başlar.
   büyük/küçük harf önemli değildir.
 - Her öğrencinin yıldızları ve açılan bölümleri ayrı tutulur.
 - Karakterin başının üstünde öğrencinin adı, canavarların üstünde sınıftaki öbür
@@ -209,11 +213,11 @@ Ayarlar'da ayrıca Ses, Müzik ve Efektler açılıp kapatılır.
 -------------------------------
 Dosyaları Not Defteri ile açın ve "UTF-8" olarak kaydedin (yoksa ç, ğ, ı, ö, ş, ü bozulur).
 
-Öğrenci (data/students2.js): Adı büyük harfle listeye ekleyin, türünü ("kiz" /
+Öğrenci (2. sınıf data/students2.js, 3. sınıf data/students3.js): Adı büyük harfle listeye ekleyin, türünü ("kiz" /
 "erkek") de yazın. Aynı adı iki kez yazmayın. Oynamaya başlamış öğrencinin adını
 değiştirmeyin: ilerlemesi o ada bağlıdır.
 
-Kelime (data/words2.js): İlgili temaya satır ekleyin. Örnek:
+Kelime (2. sınıf data/words2.js, 3. sınıf data/words3.js): İlgili temaya satır ekleyin. Örnek:
       { b: 1, en: "apple", tr: "elma", emoji: "🍎" },
 - b: kelimenin önce sorulacağı bölüm (temanın 1. ya da 2. bölümü).
 - en en çok 12, tr en çok 14 harf; küçük harfle (gün adları hariç).
@@ -222,7 +226,7 @@ Kelime (data/words2.js): İlgili temaya satır ekleyin. Örnek:
 - Harfleri Topla ve Kelime Canavarı 3-6 harfli kelimeleri kullanır.
 - Tema id'lerini ve sıralarını DEĞİŞTİRMEYİN.
 
-Cümle (data/sentences2.js): Örnek:
+Cümle (data/sentences2.js, data/sentences3.js): Örnek:
       { s: "Flowers grow in the ___.", a: "garden", tr: "Çiçekler bahçede büyür." },
 - Boşluk ___ (üç alt çizgi). a, o temanın kelimesiyle harfi harfine aynı olmalı.
 - Boşluğa o temanın başka hiçbir kelimesi uymamalı.

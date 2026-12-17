@@ -16,11 +16,12 @@
 | 2 | `data/words2.js` | `THEMES_2` |
 | 3 | `data/sentences2.js` | `SENTENCES_2` |
 | 4 | `data/students2.js` | `STUDENTS_2`, `STUDENT_GENDERS_2`, `ENEMY_NAMES_2` |
+| 4a | `data/words3.js`, `data/sentences3.js`, `data/students3.js` | `THEMES_3`, `SENTENCES_3`, `STUDENTS_3`, `STUDENT_GENDERS_3`, `ENEMY_NAMES_3` |
 | 5 | `data/yenilikler.js` | `YENILIKLER` |
 | 6 | `js/levels.js` | `LEVELS` (16 kaynak harita) |
 | 7 | `js/stages.js` | LEVELS'i değiştirir (`LEVELS.__staged`) |
 | 8 | `js/sky.js` | LEVELS'i değiştirir (`LEVELS.__sky`) |
-| 9 | `js/grades.js` | `Grades`; kaynak haritalardan 17 bölümü kurar, `THEMES`, `SENTENCES`, `LEVELS` yazar |
+| 9 | `js/grades.js` | `Grades`; kaynak haritalardan her sınıfa 17 bölüm kurar, `THEMES`, `SENTENCES`, `LEVELS` yazar |
 | 10 | `js/birlestir.js` | `Birlestir` |
 | 11 | `js/storage.js` | `SaveData` |
 | 12 | `js/bulut.js` | `Bulut` |
@@ -64,7 +65,8 @@ UI butonları -> handlers (game.js) -> durum değişimi
 
 `Grades.set(2)` `js/grades.js` yüklenirken çalışır ve `THEMES`, `SENTENCES`, `LEVELS` globallerini yazar (girişte ve çıkışta da çağrılır).
 Bu globalleri `js/grades.js`'ten önce okuma; sonrasında da her kullanımda `window`dan oku.
-Bu oyunda tek sınıf vardır (`Grades.list` `[2]`); sınıf alan fonksiyonlar (`setUser(ad, sinif)` gibi) hep 2 ile çağrılır.
+Oyunda iki sınıf vardır (`Grades.list` `[2, 3]`): aynı oyun, aynı haritalar; kelime, öğrenci listesi, yerel kayıt anahtarı ve sunucu kodu sınıfa göredir.
+Sınıf alan fonksiyonlar (`setUser(ad, sinif)`, `idFor(ad, sinif)` gibi) girişteki sınıfla çağrılır; çıkışta `Grades.set(2)` döner.
 
 ## Döngü
 

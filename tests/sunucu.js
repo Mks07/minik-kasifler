@@ -52,8 +52,9 @@
     window.require = function (name) {
       if (name === "fs") return {
         readFileSync: function (f) {
-          if (!/\/data\/students2\.js$/.test(f)) throw new Error("beklenmeyen dosya: " + f);
-          return "window.STUDENTS_2 = " + JSON.stringify(window.STUDENTS_2) + "; window.ADMIN_PASSWORD = \"EskiSifre\"";
+          var m = /\/data\/students([23])\.js$/.exec(f);
+          if (!m) throw new Error("beklenmeyen dosya: " + f);
+          return "window.STUDENTS_" + m[1] + " = " + JSON.stringify(window["STUDENTS_" + m[1]] || []) + "; window.ADMIN_PASSWORD = \"EskiSifre\"";
         }
       };
       if (name === "path") return { join: function () { return [].slice.call(arguments).join("/"); } };

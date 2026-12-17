@@ -2,9 +2,9 @@
 
 Biçim ve müfredat ayrıntısı: `docs/ICERIK-VE-KAYIT.md`.
 
-## Gizli dosya: students2.js
+## Gizli dosyalar: students2.js, students3.js
 
-Gerçek öğrenci adları içerir (`STUDENTS_2`, `STUDENT_GENDERS_2`, `ENEMY_NAMES_2`). İş gerektirmedikçe okuma; içeriğini ekrana, belgeye ya da
+Gerçek öğrenci adları içerir (`STUDENTS_2`, `STUDENT_GENDERS_2`, `ENEMY_NAMES_2`; 3. sınıfta `_3`). `STUDENTS_3` boşken 3. sınıf girişi serbesttir. İş gerektirmedikçe okuma; içeriğini ekrana, belgeye ya da
 kayda yazma. Oyun ve sunucu listeyi buradan okuduğu için dosya depoya girer: depo **özel (private)** olmalıdır.
 - Adlar büyük harfle yazılır. İki öğrencinin adı aynı yazılmaz (tek öğrenci sayılır); ikinci ad ya da harf ekle.
 - Yeni öğrenciyi türüyle (`"kiz"` / `"erkek"`) birlikte ekle. Oynamaya başlamış öğrencinin ad yazımını değiştirme: kaydı o ada bağlıdır.
@@ -20,6 +20,12 @@ kayda yazma. Oyun ve sunucu listeyi buradan okuduğu için dosya depoya girer: d
   Ülke bayrağı emojisi kullanma: Windows'ta harf olarak görünür.
 - Harfleri Topla ve Kelime Canavarı yalnız küçük harfli 3-6 harflik kelimeleri kullanır: her temada bunlardan bolca bulunsun.
 - `tips`: temada 4; `en` (İngilizce cümle), `ceviri` (Türkçesi), `tr` (kısa açıklama) üçü de zorunlu (`teacherTests` denetler).
+
+## words3.js, sentences3.js (3. sınıf)
+
+- Kurallar words2.js ve sentences2.js ile aynıdır; tema id'leri ve sırası: g3school, g3class, g3personal, g3family, g3home, g3food.
+- Kelime MEB'in 3. sınıf temasının "İçerik Çerçevesi" listesindendir (adres dosyanın başında). Millî bayramlar ve "Turkish" dersi alınmaz.
+- İki temada aynı `en` farklı anlamla olabilir (g3home `water` sulamak, g3food `water` su); tema içinde olamaz.
 
 ## sentences2.js
 

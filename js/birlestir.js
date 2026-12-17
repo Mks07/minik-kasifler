@@ -290,8 +290,9 @@
       .toLocaleUpperCase("tr-TR").replace(/İ/g, "I");
   }
 
-  // Öğrencinin sunucudaki kodu: "2-" + adın özeti (cyrb53). Ad sunucuya gitmez. Tek sınıf vardır; sınıf verilse de kod değişmez.
-  function idFor(name) {
+  // Öğrencinin sunucudaki kodu: "<sınıf>-" + adın özeti (cyrb53). Ad sunucuya gitmez. 2. sınıf ve sınıf verilmezse "2-";
+  // 3. sınıf "3-". Öğretmen her sınıfta "2-" kodunu alır (tek kişidir).
+  function idFor(name, g) {
     var s = normName(name), h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, ch;
     for (i = 0; i < s.length; i++) {
       ch = s.charCodeAt(i);
@@ -300,7 +301,7 @@
     }
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
     h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-    return "2-" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    return (+g === 3 && !isOgretmen(name) ? "3-" : "2-") + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
   }
 
   // İpucu veren öğretmenin ekrandaki adı (giriş adı değildir)

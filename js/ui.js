@@ -27,7 +27,7 @@
   };
   var lastReport = null; // CSV için son rapor verisi: [{ grade, label, levels, rows }]
   var lastFeedback = []; // raporun öneriler sekmesi: [{ date, name, grade, level, text }]
-  var reportGrade = 2;   // raporda açık olan sekme: 2 | 'fb' (öneriler)
+  var reportGrade = 2;   // raporda açık olan sekme: 2 | 3 | 'fb' (öneriler)
 
   var handlers = {};
   var touchEnabled = true;
@@ -133,7 +133,7 @@
     handlers = h || {};
     setupGlobalListeners();
 
-    [2].forEach(function (g) {
+    [2, 3].forEach(function (g) {
       var mb = $('menu-student' + g);
       if (mb) mb.addEventListener('click', function (e) { e.preventDefault(); fire('onStudentLoginOpen', g); });
       var tab = $('report-tab' + g);

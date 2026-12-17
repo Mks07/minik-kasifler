@@ -59,7 +59,7 @@ playing -> levelEnd | gameOver -> tekrar / sonraki / map
 
 ## Giriş
 
-- **Öğrenci** ("🎒 2. Sınıf Öğrenci Girişi"): `findStudent`, adı `normName` ile karşılaştırır (tr-TR büyük harf, `İ` yerine `I`, boşluk
+- **Öğrenci** ("🎒 2. Sınıf Öğrenci Girişi" ya da "🎒 3. Sınıf Öğrenci Girişi"; düğme `loginGrade`'i seçer, girişte `Grades.set`, çıkışta 2): `findStudent`, adı `normName` ile karşılaştırır (tr-TR büyük harf, `İ` yerine `I`, boşluk
   sadeleştirme) ve listedeki özgün yazımı döndürür. Listede olmayan giremez. Ardından `SaveData.setUser`, `SaveData.markLogin`.
 - İnternetteki sitede öğrenci girişi önce cihaz sınırını sorar (`Bulut.login`: ad başına 2 cihaz, cihaz başına 2 ad; `docs/ORTAK-KAYIT.md`),
   sonra `enterStudent`. Dosyadan açılınca sorulmaz.

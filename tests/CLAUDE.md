@@ -46,7 +46,8 @@ hiçbir satırda `HATA` ya da `ISTISNA` olmaz, `konsol hatalari: 0`'dır. Başl�
 | `harf topla`, `harf sigar`, `harf yeri`, `harf yakinligi` | yinelenen harf, puan ve seri bir kez; her kelime balonlara sığar; üst üste binme 0; yayılma `ort/en çok(bölge)` (yalnız rapor) |
 | `konusma yok` | telaffuz ve konuşma kapalı, üç aşama bitince okul açılır |
 | `kapi kapanir` | geçilen kapı arkadan kapanır; canavar, düşme, devam, hayvan, sarmaşıkla birlikte; ileri yol açık kalır |
-| `tek sinif`, `giris*`, `ogrenci listesi`, `hepsi girer`, `sifre` | tek sınıf, giriş, liste biçimi |
+| `siniflar`, `giris*`, `ogrenci listesi`, `hepsi girer`, `sifre` | sınıf listesi (2, 3), giriş, liste biçimi |
+| `3.sinif icerik*`, `3.sinif oyna B*`, `3. sinif` | 3. sınıf içeriği, 17 bölümün oynanması, girişi, ayrı kayıt anahtarı ve "3-" sunucu kodu (`ucuncuSinifTests`, en son koşar) |
 | `devam`, `devam sonu`, `devam birlestir`, `devam sunucu` | kaldığı yerden devam (tam metin karşılaştırılır) |
 | `kontrol noktasi`, `dusunce donus`, `can kazanma` | düşünce dönüş, kontrol noktası, seriyle can |
 | `yanlis kelime`, `yanlis birlestir` | yanlış kelime kaydı, tekrarı, düşme sayısı |
@@ -75,6 +76,8 @@ hiçbir satırda `HATA` ya da `ISTISNA` olmaz, `konsol hatalari: 0`'dır. Başl�
 - `step` açık yenilikler kartını kapatır; çizimde ilerleyen durum için `stepR` kullanılır.
 - `fakeSpeech`: sahte `speechSynthesis` (okunanlar `metin@hız`).
 - `wait(n)` gerçek süre değil, n adımlık söz zinciridir; sunucuya giden adımlarda `wait(200)` kullanılır.
+  Testte `setTimeout` kullanılmaz: `--dump-dom` bekleyen zamanlayıcıyı beklemez, sayfa SONUC yazılmadan dökülür ("SONUÇ YOK").
+- `calistir.sh test` sınırı 600 sn: 2. ve 3. sınıfın 17'şer bölümü oynanır (yaklaşık 3-4 dakika).
 - `izliTuval`: `Kiyafet.ciz` hatayı yuttuğu için tuval çağrılarını izler.
 
 ## Sınamadıkları

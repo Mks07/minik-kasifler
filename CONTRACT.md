@@ -10,9 +10,11 @@ Yalnız API burada. Davranış ve gerekçe: `docs/`. Genel kurallar: `CLAUDE.md`
 | `THEMES_2` | `data/words2.js` |
 | `SENTENCES_2` | `data/sentences2.js` |
 | `STUDENTS_2`, `STUDENT_GENDERS_2`, `ENEMY_NAMES_2` | `data/students2.js` |
+| `THEMES_3`, `SENTENCES_3` | `data/words3.js`, `data/sentences3.js` |
+| `STUDENTS_3`, `STUDENT_GENDERS_3`, `ENEMY_NAMES_3` | `data/students3.js` (boşsa giriş serbest) |
 | `YENILIKLER` | `data/yenilikler.js` |
 | `LEVELS` | `js/levels.js` (16 kaynak harita; `js/stages.js` ve `js/sky.js` değiştirir, `js/grades.js` 17 bölümle yeniden yazar) |
-| `THEMES`, `SENTENCES` | `js/grades.js` (`Grades.set`; `THEMES_2` ve `SENTENCES_2`) |
+| `THEMES`, `SENTENCES` | `js/grades.js` (`Grades.set`; `THEMES_2` / `THEMES_3` ve `SENTENCES_2` / `SENTENCES_3`) |
 | `Stages` | `js/stages.js` (`findCheckpoints(level) -> [{ region, col, row }]`; `row` oyuncunun durduğu satır) |
 | `Grades` | `js/grades.js` |
 | `Birlestir` | `js/birlestir.js` (sunucuda `require`) |
@@ -86,9 +88,9 @@ Değerler: `docs/HARITA-VE-FIZIK.md`, "Bölümler ve zorluk". Karo karakterleri:
 ## Grades
 
 ```
-list = [2]  current
-get(sinif?) -> { grade, label, teacher, openLogin, byNumber, themes, sentences, levels, students, genders, enemies }   // hep 2. sınıf
-set(2)      // THEMES, SENTENCES, LEVELS globallerini yazar; dosya yüklenirken çağrılır
+list = [2, 3]  current
+get(sinif?) -> { grade, label, teacher, openLogin, byNumber, themes, sentences, levels, students, genders, enemies }   // bilinmeyen sınıf: 2
+set(sinif)  // THEMES, SENTENCES, LEVELS globallerini yazar; dosya yüklenirken çağrılır
 isOpen(level, kayit) -> bool   // normal: id <= unlocked; zor: unlocked > after || stars[after] >= 1
 ```
 
@@ -120,7 +122,7 @@ kayit = { unlocked, stars, best, sound, say, konus, canavar, sokak, tries, falls
 ## Birlestir, Bulut, /api/kayit
 
 ```
-Birlestir.defaults()  sanitize(kayit, cihaz)  merge(a, b, cihaz)  normName(ad)  idFor(ad) -> "2-..."
+Birlestir.defaults()  sanitize(kayit, cihaz)  merge(a, b, cihaz)  normName(ad)  idFor(ad, sinif?) -> "2-..." | "3-..." (3. sınıf; Öğretmen hep "2-")
 Birlestir.playedOn(kayit, "YYYY-AA-GG") -> saniye
 Birlestir.HOCA_NAME                  // yardımcı öğretmen karakterinin adı
 Birlestir.OGRETMEN_NAME  isOgretmen(ad) -> bool   // şifreli oyun girişinin adı ("Öğretmen")

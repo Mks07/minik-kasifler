@@ -81,7 +81,9 @@
         if (!lv || !findTheme(lv.themeId)) problems.push('LEVELS[' + i + '] için tema bulunamadı (themeId: ' + (lv && lv.themeId) + ').');
       });
     }
-    if (window.Grades && !((window.Grades.get(2) || {}).levels || []).length) problems.push('2. sınıf içeriği yüklenemedi (data/words2.js).');
+    [2, 3].forEach(function (n) {
+      if (window.Grades && !((window.Grades.get(n) || {}).levels || []).length) problems.push(n + '. sınıf içeriği yüklenemedi (data/words' + n + '.js).');
+    });
     problems.forEach(function (p) { err('Sözleşme hatası: ' + p); });
     return problems;
   }
@@ -2585,7 +2587,7 @@
     onFeedbackSkip: function () { closeFeedback(); },
     onPlay: function () { showMap(); },
     onStudentLoginOpen: function (g) {
-      loginGrade = 2;
+      loginGrade = g === 3 ? 3 : 2;
       state = 'login';
       run = null;
       UI.showLogin('student', { grade: loginGrade, label: gradeData(loginGrade).label, open: gradeData(loginGrade).openLogin, byNumber: gradeData(loginGrade).byNumber, count: gradeData(loginGrade).students.length });
@@ -2641,7 +2643,7 @@
     onResetAll: function () {
       if (cloud.state !== 'ok') { UI.showReportNote('⚠ Toplu sıfırlama yalnız internetteki kayda bağlıyken yapılır.'); return; }
       var all = [];
-      [2].forEach(function (g) { studentList(g).forEach(function (n) { all.push({ name: n, grade: g }); }); });
+      ((window.Grades && window.Grades.list) || [2]).forEach(function (g) { studentList(g).forEach(function (n) { all.push({ name: n, grade: g }); }); });
       window.Bulut.resetAll(cloud.pw, all).then(function (r) {
         if (state !== 'report') return;
         if (r.status === 200) refreshReport();
