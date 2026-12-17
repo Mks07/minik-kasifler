@@ -58,4 +58,4 @@ Menü 960x540 ve 640x320'de görüldü. `ses` testi koşulmadı (müzik değişm
 ## Açık kalanlar
 - 3. sınıf öğrenci listesi (öğretmen verecek).
 - Gerçek 3. sınıf öğrencisiyle zorluk denenmedi; süre ve can 2. sınıfınkiyle aynıdır.
-- Yayın: değişiklik GitHub'a gönderilince aynı Vercel adresinde açılır; gönderilmedi.
+- Yayın: 2026-12-17 GitHub'a gönderildi; Vercel aynı adreste yayımlar.
