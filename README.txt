@@ -28,8 +28,9 @@ Kurulum gerektirmez.
 -----------
 Öğrenci girişi ("🎒 2. Sınıf Öğrenci Girişi" ya da "🎒 3. Sınıf Öğrenci Girişi"):
 - Öğrenci adını yazar. Yalnız listedeki adlar girebilir (2. sınıf data/students2.js,
-  3. sınıf data/students3.js). 3. sınıf listesi boşken her ad girer, ama kayıt yalnız
-  o cihazda kalır ve rapora düşmez: listeyi doldurunca rapor da dolmaya başlar.
+  3. sınıf data/students3.js). Aynı adlı iki öğrenci soyadının ilk harfiyle
+  ayrılır ve girişte öyle yazar (ör. "ELA K"; nokta yok). Liste boş bırakılırsa
+  her ad girer, ama kayıt yalnız o cihazda kalır ve rapora düşmez.
   büyük/küçük harf önemli değildir.
 - Her öğrencinin yıldızları ve açılan bölümleri ayrı tutulur.
 - Karakterin başının üstünde öğrencinin adı, canavarların üstünde sınıftaki öbür

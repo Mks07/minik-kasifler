@@ -23,3 +23,4 @@ Eski kaydın içeriği sonradan değiştirilmez; geçersiz kaldıysa durumuna "Y
 | [0003](0003-rapor-telefonda-kaymiyor.md) | 2026-12-15 | Öğrenci raporu yatay telefonda kaymıyordu: tabloya yer kalmıyordu | Tamamlandı |
 | [0004](0004-ucuncu-sinif.md) | 2026-12-17 | 3. sınıf aynı linkte: MEB 3. sınıf kelimeleri, ayrı giriş, kayıt, sunucu kodu ve rapor sekmesi | Tamamlandı |
 | [0005](0005-tuba-hoca.md) | 2026-12-17 | 3. sınıfın yardımcı öğretmeni Tuba Hoca (sınıfa göre çizim ve ad) | Tamamlandı |
+| [0006](0006-ucuncu-sinif-listesi.md) | 2026-12-17 | 3. sınıf öğrenci listesi (22 öğrenci; aynı adlar soyadı harfiyle) | Tamamlandı |

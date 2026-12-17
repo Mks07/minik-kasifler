@@ -65,8 +65,8 @@ Zor bölüm temasının bütün kelimelerini sorar. Bölümler, soru sayıları 
 | `STUDENT_GENDERS_2` | ad -> `"kiz"` / `"erkek"`; yazılmayan nötr avatar alır (`makeAvatar`) |
 | `ENEMY_NAMES_2` | canavar adları; öğrenci listesinden türetilir, canavar sayısını belirler |
 
-`data/students3.js` aynı biçimdedir (`STUDENTS_3`, `STUDENT_GENDERS_3`, `ENEMY_NAMES_3`). `STUDENTS_3` boşken 3. sınıf girişi serbesttir:
-her ad girer, kayıt yalnız o cihazdadır ve rapora düşmez. Liste doldurulunca öğrenciler listedeki adla yeniden başlar.
+`data/students3.js` aynı biçimdedir (`STUDENTS_3`, `STUDENT_GENDERS_3`, `ENEMY_NAMES_3`). `STUDENTS_3` doludur (2026-12-17); boş bırakılırsa 3. sınıf girişi serbest olur:
+her ad girer, kayıt yalnız o cihazdadır ve rapora düşmez. Aynı adlı öğrenciler soyadının ilk harfiyle, noktasız ayrılır ("AD X").
 Yerel kayıt anahtarı sınıfa göredir: `minikKasifler.v1.sinif2.ogrenci.<ad>`, `minikKasifler.v1.sinif3.ogrenci.<ad>`.
 
 Sunucu öğrenci listesini aynı dosyadan okur: adın yazımı değişirse kod da değişir, eski kayıt görünmez olur.

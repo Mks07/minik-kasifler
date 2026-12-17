@@ -808,7 +808,7 @@
     then(function () {
       var flat = srv.redis(["HGETALL", "mk:kayit"]), n = 0, dirty = 0;
       for (var q = 0; q < flat.length; q += 2) { n++; var d = B.sanitize(JSON.parse(flat[q + 1])); if (d.unlocked > 1 || d.epoch < 1) dirty++; }
-      o.push("kayit=" + (n === STUDENTS_2.length) + " kirli=" + dirty + " cihaz=" + SaveData.loadUser(st, 2).unlocked + " ekran=" + UI.currentScreen);
+      o.push("kayit=" + (n === STUDENTS_2.length + STUDENTS_3.length) + " kirli=" + dirty + " cihaz=" + SaveData.loadUser(st, 2).unlocked + " ekran=" + UI.currentScreen);
       return call({ op: "sync", id: id5, data: { epoch: 1, unlocked: 9, stars: { 1: 3 } } });
     });
     then(function (r) {
@@ -3361,17 +3361,23 @@
       " ikinci=" + Grades.get(2).levels[0].themeId + " liste=" + Grades.list.join());
     $("menu-student3").click();
     o.push("giris=" + UI.currentScreen + "/" + $("student-title").textContent + "/" + !$("student-note").classList.contains("hidden"));
+    // Liste dolu: listede olmayan ad girmez. Uydurma adlar 2. sınıfınkilerle aynıdır: kayıtları ayrı kalmalı
     $("student-name").value = "deneme üç";
+    $("student-form").dispatchEvent(new Event("submit", { cancelable: true }));
+    o.push("listedisi=" + UI.currentScreen + "/" + !$("student-error").classList.contains("hidden"));
+    var G3 = window.__srv.gercek3 || {}, ad = STUDENTS_3[0], k2 = "minikKasifler.v1.sinif2.ogrenci." + ad, once2 = localStorage.getItem(k2);
+    o.push("liste=" + G3.sayi + "/" + G3.tekrar + "/" + G3.bicim + "/" + G3.tursuz + "/" + G3.fazla + "/" + G3.canavar + "/" + (STUDENTS_3.length === G3.sayi && /^ÖĞRENCİ /.test(ad)));
+    $("student-name").value = ad.toLocaleLowerCase("tr-TR");
     $("student-form").dispatchEvent(new Event("submit", { cancelable: true }));
     var gir = function () {
       o.push("harita=" + UI.currentScreen + " sinif=" + Grades.current + " tema=" + LEVELS[0].themeId + " kart=" + document.querySelectorAll("#map-grid .level-card").length +
-        " ad=" + SaveData.getUser() + " anahtar=" + (localStorage.getItem("minikKasifler.v1.sinif3.ogrenci.DENEME ÜÇ") !== null) + "/" + (localStorage.getItem("minikKasifler.v1.sinif2.ogrenci.DENEME ÜÇ") !== null) +
-        " kod=" + B.idFor("DENEME ÜÇ", 3).slice(0, 2) + "/" + B.idFor("DENEME ÜÇ", 2).slice(0, 2) + " hoca kodu=" + (B.idFor(B.OGRETMEN_NAME, 3) === B.idFor(B.OGRETMEN_NAME, 2)) +
+        " ad=" + (SaveData.getUser() === ad) + " anahtar=" + (localStorage.getItem("minikKasifler.v1.sinif3.ogrenci." + ad) !== null) + "/" + (localStorage.getItem(k2) === once2) +
+        " kod=" + B.idFor(ad, 3).slice(0, 2) + "/" + B.idFor(ad, 2).slice(0, 2) + " hoca kodu=" + (B.idFor(B.OGRETMEN_NAME, 3) === B.idFor(B.OGRETMEN_NAME, 2)) +
         " okul=" + (window.Entities && Entities.schoolName ? Entities.schoolName() : "-") +
         " hoca=" + Entities.hocaAdi() + "/" + B.hocaAdi(2));
       $("map-back").click();
       o.push("cikis=" + UI.currentScreen + " sinif=" + Grades.current + " tema=" + LEVELS[0].themeId);
-      SaveData.removeUser("DENEME ÜÇ", 3);
+      SaveData.removeUser(ad, 3);
       log("3. sinif: " + o.join(" "));
     };
     // Zamanlayıcı yok (--dump-dom bekleyen zamanlayıcıyı beklemez): sahte sunucu sözlerle çalışır, birkaç tur beklemek yeter

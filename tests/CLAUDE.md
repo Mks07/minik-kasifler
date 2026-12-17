@@ -13,7 +13,7 @@ TEST_OUT=/yol bash tests/calistir.sh test        # başka çıktı klasörü
 `shot-N` içindeki **N haritadaki sıradır**, bölüm numarası değil: 3 = Z1, 4 = bölüm 3, 17 = bölüm 12. Dik telefon (döndürülmüş): sona `-dik`, `WS=500,900`. 3. sınıfın bölümü (Tuba Hoca, 3. sınıf kelimeleri): sona `-s3` (`shot-1-teacher-s3`).
 Varsayılan çıktı: `%TEMP%/minik-kasifler-test`.
 
-Testte gerçek öğrenci adı kullanılmaz: `__srv.uydur()` `data/students2.js` yüklenir yüklenmez listeyi aynı sayıda uydurma adla değiştirir
+Testte gerçek öğrenci adı kullanılmaz: `__srv.uydur()` `data/students2.js`, `__srv.uydur(3)` `data/students3.js` yüklenir yüklenmez listeyi aynı sayıda uydurma adla değiştirir
 (`ogrenci listesi` satırında `uydurma=true`). Yine de görüntüleri projeye koyma.
 
 ## Sahneler

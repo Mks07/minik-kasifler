@@ -24,19 +24,20 @@
   }
   srv.redis = run;
   srv.anahtarlar = function () { return Object.keys(db); };
-  // data/students2.js'ten hemen sonra (calistir.sh): gerçek listenin özeti srv.gercek'te kalır, adlar silinir
-  srv.uydur = function () {
-    var S = window.STUDENTS_2 || [], G = window.STUDENT_GENDERS_2 || {}, E = window.ENEMY_NAMES_2 || [], ayri = {};
+  // data/students<n>.js'ten hemen sonra (calistir.sh): gerçek listenin özeti srv.gercek (3. sınıf srv.gercek3) kalır, adlar silinir
+  srv.uydur = function (n) {
+    n = n || 2;
+    var S = window["STUDENTS_" + n] || [], G = window["STUDENT_GENDERS_" + n] || {}, E = window["ENEMY_NAMES_" + n] || [], ayri = {};
     S.forEach(function (s) { ayri[String(s).toLocaleLowerCase("tr-TR")] = 1; });
-    srv.gercek = { sayi: S.length, tekrar: S.length - Object.keys(ayri).length,
+    srv[n === 2 ? "gercek" : "gercek" + n] = { sayi: S.length, tekrar: S.length - Object.keys(ayri).length,
       bicim: S.every(function (s) { return typeof s === "string" && s === s.trim() && !/\s\s/.test(s) && s === s.toLocaleUpperCase("tr-TR"); }),
       tursuz: S.filter(function (s) { return G[s] !== "kiz" && G[s] !== "erkek"; }).length,
       fazla: Object.keys(G).filter(function (g) { return S.indexOf(g) < 0; }).length,
       canavar: E.length > 0 && E.every(function (e) { return S.indexOf(e) >= 0; }) };
     var no = ["BİR", "İKİ", "ÜÇ", "DÖRT", "BEŞ", "ALTI", "YEDİ", "SEKİZ", "DOKUZ"], on = ["", "ON ", "YİRMİ ", "OTUZ "], g2 = {};
     var ad = S.map(function (_, i) { return "ÖĞRENCİ " + on[Math.floor(i / 9)] + no[i % 9]; });
-    ad.forEach(function (n, i) { g2[n] = i % 2 ? "erkek" : "kiz"; });
-    window.STUDENTS_2 = ad; window.STUDENT_GENDERS_2 = g2; window.ENEMY_NAMES_2 = ad.slice();
+    ad.forEach(function (x, i) { g2[x] = i % 2 ? "erkek" : "kiz"; });
+    window["STUDENTS_" + n] = ad; window["STUDENT_GENDERS_" + n] = g2; window["ENEMY_NAMES_" + n] = ad.slice();
   };
   srv.setPassword = function (p) { if (p) env.TEACHER_PASSWORD = p; else delete env.TEACHER_PASSWORD; };
   srv.fetch = function (url, opt) {
