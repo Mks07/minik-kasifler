@@ -193,7 +193,7 @@ sonra da seçilebilir. Bonus balonları (`b.bonus`) `phaseBubbles` içine girmez
 ## Adem Hoca ve Tuba Hoca (yardımcı öğretmen)
 
 2. sınıfta Adem Hoca (uzun boylu, tombul, kır saçlı erkek), 3. sınıfta Tuba Hoca (uzun boylu, ince yapılı, yuvarlak yüzlü,
-sırtına inen siyah düz saçlı kadın); ikisi de beyaz önlüklüdür. Çizim, ad etiketi ve kart başlığı `Grades.current`'a göre seçilir
+siyah düz saçı at kuyruğu bağlı kadın); ikisi de beyaz önlüklüdür. Çizim, ad etiketi ve kart başlığı `Grades.current`'a göre seçilir
 (`drawTeacher` / `drawTuba`, `Birlestir.hocaAdi(sinif)`). Yer, kart ve kurallar iki sınıfta aynıdır.
 Her aşama bölgesinde, yerden 2 satır yukarıdaki kendi bulutunda bekler (`js/teacher.js`; yer: `docs/HARITA-VE-FIZIK.md`). Ad
 yalnız karakterin adıdır; şifreli giriş "Öğretmen" adıyladır (yukarıda "Giriş").

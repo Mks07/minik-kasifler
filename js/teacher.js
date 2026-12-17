@@ -142,7 +142,7 @@
     ctx.restore();
   }
 
-  // Tuba Hoca (3. sınıf): uzun boylu (~106 px), ince yapılı, yuvarlak yüzlü kadın öğretmen. Ortadan ayrılmış, sırtına inen siyah düz saç;
+  // Tuba Hoca (3. sınıf): uzun boylu (~106 px), ince yapılı, yuvarlak yüzlü kadın öğretmen. Ortadan ayrılmış, geriye taranıp at kuyruğu bağlanmış siyah düz saç;
   // gül rengi bluz, lacivert kloş etek, önü açık beyaz önlük. Duruşu ve el sallaması Adem Hoca'nınkiyle aynı yerdedir (kart, bulut, etiket).
   function drawTuba(ctx, cx, by, t, facing, wave) {
     var skin = "#F5D2B6", shade = "#D3A07E";
@@ -162,8 +162,10 @@
     poly(ctx, [[-6.6, -16], [-1.8, -16], [-2.2, -4], [-6.2, -4]], skin, shade, 0.8);
     poly(ctx, [[2, -16], [6.8, -16], [6.4, -4], [2.4, -4]], skin, shade, 0.8);
 
-    // Saçın arkası: sırta inen düz siyah saç (gövdenin arkasında)
-    poly(ctx, [[-11.4, hy - 4], [-12.8, hy - 17.4, 1.4, hy - 19], [15.6, hy - 17.4, 14.2, hy - 4], [15.6, -62], [13.4, -55.6], [1.4, -54.4], [-10.6, -55.6], [-12.8, -62]], hair, hairDark, 1);
+    // At kuyruğu: başın arkasından bağlanıp omuza iner (gövdenin arkasında)
+    poly(ctx, [[-8.6, hy - 9], [-16.4, hy - 9, -17.4, hy + 2], [-18.6, hy + 14, -15.6, -64], [-13.2, -62.4], [-14, hy + 12, -13.4, hy + 2], [-12, hy - 3, -9.4, hy - 3]], hair, hairDark, 1);
+    // Başın arkası (yüzün arkasında kalan saç)
+    poly(ctx, [[-11, hy + 2], [-12.6, hy - 14, 1.4, hy - 16.6], [15, hy - 14, 13.6, hy + 2], [11, hy + 3], [-9, hy + 3]], hair, hairDark, 1);
 
     // Etek: önlüğün altından görünen kloş etek
     poly(ctx, [[-8.6, -44], [10.6, -44], [13.8, -13], [8, -11.8, 1, -12], [-6, -11.8, -11.8, -13]], skirt, skirtDark, 1);
@@ -206,18 +208,17 @@
     ctx.fillStyle = skin; ell(ctx, 1.4, hy + 0.6, 9.6, 10.8); ctx.fill();
     ctx.strokeStyle = shade; ctx.lineWidth = 0.8; ctx.stroke();
 
-    // Saçın üstü: ortadan ayrılmış, alnın iki yanına düz iner
+    // Saçın üstü: ortadan ayrılmış, geriye taranıp bağlanmış
     poly(ctx, [[-10.4, hy + 3], [-12, hy - 13.4, 1.4, hy - 15.8], [14.8, hy - 13.4, 13.2, hy + 3], [12, hy - 5, 8.6, hy - 8.4], [4.4, hy - 11, 1.4, hy - 12.6], [-1.6, hy - 11, -5.8, hy - 8.4], [-9.2, hy - 5, -10.4, hy + 3]], hair);
-    // Omuzların önüne düşen düz tutamlar
-    poly(ctx, [[-10.4, hy - 2], [-12.4, hy + 10, -11.8, -64.6], [-8.4, -63], [-8, hy + 10, -8.2, hy + 2]], hair, hairDark, 0.8);
-    poly(ctx, [[13.2, hy - 2], [15.2, hy + 10, 14.6, -64.6], [11.2, -63], [10.8, hy + 10, 11, hy + 2]], hair, hairDark, 0.8);
+    // Toka (bluzla aynı renk)
+    ctx.fillStyle = blouse; ell(ctx, -12.2, hy - 5.4, 2.2, 3); ctx.fill();
+    ctx.strokeStyle = blouseDark; ctx.lineWidth = 0.8; ctx.stroke();
     // Parlaklık
     ctx.strokeStyle = hairLight; ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.moveTo(-6.4, hy - 9.4); ctx.quadraticCurveTo(-3, hy - 13.2, 0.4, hy - 13.6);
     ctx.moveTo(3, hy - 13.4); ctx.quadraticCurveTo(7.6, hy - 13, 10.6, hy - 9.2);
-    ctx.moveTo(-10.6, hy + 4); ctx.lineTo(-10.6, hy + 14);
-    ctx.moveTo(13.4, hy + 4); ctx.lineTo(13.4, hy + 14);
+    ctx.moveTo(-15.4, hy + 2); ctx.quadraticCurveTo(-16.2, hy + 12, -14.8, -67);
     ctx.stroke();
 
     // Yanaklar

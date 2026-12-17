@@ -25,3 +25,4 @@ Eski kaydın içeriği sonradan değiştirilmez; geçersiz kaldıysa durumuna "Y
 | [0005](0005-tuba-hoca.md) | 2026-12-17 | 3. sınıfın yardımcı öğretmeni Tuba Hoca (sınıfa göre çizim ve ad) | Tamamlandı |
 | [0006](0006-ucuncu-sinif-listesi.md) | 2026-12-17 | 3. sınıf öğrenci listesi (22 öğrenci; aynı adlar soyadı harfiyle) | Tamamlandı |
 | [0007](0007-tuba-hoca-gorunus.md) | 2026-12-17 | Tuba Hoca daha ince, siyah düz uzun saçlı, yüzü güzelleşti | Tamamlandı |
+| [0008](0008-tuba-hoca-bagli-sac.md) | 2026-12-17 | Tuba Hoca'nın saçı at kuyruğu bağlı | Tamamlandı |
