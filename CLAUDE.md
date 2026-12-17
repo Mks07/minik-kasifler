@@ -40,7 +40,7 @@ Toplu içerik değişikliği tek kayıttır.
 |---|---|---|
 | Genel yapı, yükleme, globaller | `docs/MIMARI.md` | `index.html`, `js/` |
 | Fonksiyon imzası, veri şekli | `CONTRACT.md` | `js/` |
-| Giriş, ekran, aşama, can, puan, yıldız, HUD, girdi, yenilikler kutusu, Adem Hoca | `docs/OYUN-AKISI.md` | `js/game.js`, `js/ui.js`, `js/engine.js`, `js/teacher.js` |
+| Giriş, ekran, aşama, can, puan, yıldız, HUD, girdi, yenilikler kutusu, Adem Hoca, Tuba Hoca | `docs/OYUN-AKISI.md` | `js/game.js`, `js/ui.js`, `js/engine.js`, `js/teacher.js` |
 | Müzik, ses efekti | `docs/SES-VE-MUZIK.md` | `js/audio.js`, `js/music.js` |
 | Harita, karo, fizik, kamera, canavar, okul, bayrak, bölüm zorluğu | `docs/HARITA-VE-FIZIK.md` | `js/levels.js`, `js/stages.js`, `js/sky.js`, `js/grades.js`, `js/entities.js`, `js/school.js` |
 | Kelime, cümle, müfredat, kayıt, rapor | `docs/ICERIK-VE-KAYIT.md` | `data/`, `js/storage.js`, `js/ui.js` |
@@ -77,7 +77,7 @@ Toplu içerik değişikliği tek kayıttır.
 | `js/engine.js` | Döngü, canvas boyutu, girdi (`Engine`, `Input`) |
 | `js/entities.js` | Varlıklar, dünya, çarpışma, çizim (`Entities`, `World`) |
 | `js/school.js` | Okul binası ve Türk bayrağı |
-| `js/teacher.js` | Adem Hoca (yardımcı öğretmen) |
+| `js/teacher.js` | Yardımcı öğretmen: Adem Hoca (2. sınıf), Tuba Hoca (3. sınıf) |
 | `js/arkaplan.js` | Bölüm manzaraları (`Arkaplan`) |
 | `js/ates.js` | Ateş atan canavarlar (`Ates`) |
 | `js/vine.js` | Sarmaşık: tuğla, tırmanma, tepe alanı |

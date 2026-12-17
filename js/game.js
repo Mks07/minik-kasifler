@@ -7,7 +7,11 @@
   var C = window.CONFIG || {};
   var TOUCH_PREF_KEY = 'minikKasifler.touchButtons';
   var DEFAULT_COLOR = '#4F8EF7';
-  var HOCA = (window.Birlestir && window.Birlestir.HOCA_NAME) || 'Adem Hoca'; // ekrandaki ad (js/birlestir.js)
+  // Yardımcı öğretmenin ekrandaki adı, sınıfa göre (js/birlestir.js hocaAdi): 2. sınıf Adem Hoca, 3. sınıf Tuba Hoca
+  function hoca() {
+    var B = window.Birlestir, g = window.Grades ? window.Grades.current : 2;
+    return B && B.hocaAdi ? B.hocaAdi(g) : 'Adem Hoca';
+  }
 
   var warned = {};
   function err(msg, detail) {
@@ -1258,7 +1262,7 @@
     run.speech = { wait: 1.2, words: pool.slice(0, n), spare: pool.slice(n), i: 0, wrong: 0, silent: 0, net: 0,
                    mode: 'mic', offer: '', skipped: false, busy: false, msg: '', kind: '', options: [],
                    reading: 0, readNo: 0, micWait: false };
-    run.noticeText = talkOn() ? '🎤 Sırada ' + HOCA + ' ile telaffuz, sonra konuşma!' : '🎤 Son aşama: ' + HOCA + ' ile telaffuz!';
+    run.noticeText = talkOn() ? '🎤 Sırada ' + hoca() + ' ile telaffuz, sonra konuşma!' : '🎤 Son aşama: ' + hoca() + ' ile telaffuz!';
     run.noticeTimer = 3;
   }
 
@@ -2062,7 +2066,7 @@
     if (run.tipIndex == null) run.tipIndex = Math.floor(Math.random() * Math.max(1, tips.length));
     else run.tipIndex++;
     var tip = tips.length ? tips[run.tipIndex % tips.length] : null;
-    var d = { title: HOCA, color: run.color, tip: tip, unit: run.theme.titleEn };
+    var d = { title: hoca(), color: run.color, tip: tip, unit: run.theme.titleEn };
     var w;
     if (run.allFound) {
       d.hint = 'Harikasın! Bütün soruları bitirdin. Şimdi bayrağa zıpla ve okula gir.';

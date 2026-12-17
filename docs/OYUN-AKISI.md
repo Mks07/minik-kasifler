@@ -190,10 +190,13 @@ değişince biter. Can, puan ve yıldız hesabı değişmez. Ayrıntı: `docs/KI
 sesli okuma. Yanlış: yalnız o bonus kapanır; can ve `errors` değişmez. Hiç çıkılmasa da bölüm biter; aşamalar bittikten
 sonra da seçilebilir. Bonus balonları (`b.bonus`) `phaseBubbles` içine girmez. Sarmaşık bonusu: `docs/SARMASIK.md`.
 
-## Adem Hoca (yardımcı öğretmen)
+## Adem Hoca ve Tuba Hoca (yardımcı öğretmen)
 
+2. sınıfta Adem Hoca (uzun boylu, tombul, kır saçlı erkek), 3. sınıfta Tuba Hoca (uzun boylu, yuvarlak yüzlü, hafif balık etli,
+omuz hizasında kestane saçlı kadın); ikisi de beyaz önlüklüdür. Çizim, ad etiketi ve kart başlığı `Grades.current`'a göre seçilir
+(`drawTeacher` / `drawTuba`, `Birlestir.hocaAdi(sinif)`). Yer, kart ve kurallar iki sınıfta aynıdır.
 Her aşama bölgesinde, yerden 2 satır yukarıdaki kendi bulutunda bekler (`js/teacher.js`; yer: `docs/HARITA-VE-FIZIK.md`). Ad
-`Birlestir.HOCA_NAME`'dir ve yalnız karakterin adıdır; şifreli giriş "Öğretmen" adıyladır (yukarıda "Giriş").
+yalnız karakterin adıdır; şifreli giriş "Öğretmen" adıyladır (yukarıda "Giriş").
 - Oyuncu buluta çıkıp 0,3 sn durunca `openTeacher` kartı açar: ipucu (ilk harf, harf sayısı) ve temanın bilgisi
   (`tips`, sırayla): İngilizce cümle (sesli okunur), hemen altında Türkçesi (`ceviri`), sonra açıklama (`tr`). Yere inip yeniden çıkınca yine açılır.
 - Altından geçmek, önünden zıplamak ya da bulutta koşmak kartı açmaz. Ekranda üstüne dokunmak her zaman açar (`tapTeacher`).

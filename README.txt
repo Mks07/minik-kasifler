@@ -88,7 +88,8 @@ Can ve yıldız:
 Okuma desteği: Doğru cevaplar sesli okunur. Üstteki soru kutusunda 🔊 varsa kutuya
 dokununca soru okunur.
 
-Adem Hoca: Her aşamada bir bulutun üstünde yardımcı öğretmen Adem Hoca bekler.
+Adem Hoca / Tuba Hoca: Her aşamada bir bulutun üstünde yardımcı öğretmen bekler
+(2. sınıfta Adem Hoca, 3. sınıfta Tuba Hoca).
 Öğrenci yanına çıkıp durursa ya da ekranda ona dokunursa ipucu ve kısa bir İngilizce
 bilgi kartı açılır. Kart açıkken süre durur, can gitmez.
 

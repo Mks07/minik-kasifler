@@ -3367,7 +3367,8 @@
       o.push("harita=" + UI.currentScreen + " sinif=" + Grades.current + " tema=" + LEVELS[0].themeId + " kart=" + document.querySelectorAll("#map-grid .level-card").length +
         " ad=" + SaveData.getUser() + " anahtar=" + (localStorage.getItem("minikKasifler.v1.sinif3.ogrenci.DENEME ÜÇ") !== null) + "/" + (localStorage.getItem("minikKasifler.v1.sinif2.ogrenci.DENEME ÜÇ") !== null) +
         " kod=" + B.idFor("DENEME ÜÇ", 3).slice(0, 2) + "/" + B.idFor("DENEME ÜÇ", 2).slice(0, 2) + " hoca kodu=" + (B.idFor(B.OGRETMEN_NAME, 3) === B.idFor(B.OGRETMEN_NAME, 2)) +
-        " okul=" + (window.Entities && Entities.schoolName ? Entities.schoolName() : "-"));
+        " okul=" + (window.Entities && Entities.schoolName ? Entities.schoolName() : "-") +
+        " hoca=" + Entities.hocaAdi() + "/" + B.hocaAdi(2));
       $("map-back").click();
       o.push("cikis=" + UI.currentScreen + " sinif=" + Grades.current + " tema=" + LEVELS[0].themeId);
       SaveData.removeUser("DENEME ÜÇ", 3);
@@ -3395,9 +3396,10 @@
     var noAnim = document.createElement("style"); // animasyon yarıda çekilmesin
     noAnim.textContent = "*{animation:none !important}";
     document.head.appendChild(noAnim);
-    // Bölüm numarası haritadaki sıradır (3 = Z1). Sonda -dik: dik telefon gibi (döndürülmüş) çiz
+    // Bölüm numarası haritadaki sıradır (3 = Z1). Sonda -dik: dik telefon gibi (döndürülmüş) çiz; -s3: 3. sınıf
     var m = mode.split("-"), idx = +m[1] - 1, sc = m[2];
     if (m.indexOf("dik") > 2) Ekran.force(true);
+    if (m.indexOf("s3") > 2) Grades.set(3); // sonda -s3: 3. sınıfın bölümü (Tuba Hoca, 3. sınıf kelimeleri)
     if (sc === "login") { UI.showLogin("student", { grade: 2, label: "2. Sınıf", count: STUDENTS_2.length }); window.__r(Engine.ctx); return; }
     if (sc === "map") { UI.showMap({ unlocked: 6, stars: { 1: 3, 2: 2 } }, "DENEME", Grades.get().label, "", { devam: { 13: "2. aşama", 5: "Okul" } }); window.__r(Engine.ctx); return; }
     if (sc === "devam") { UI.showDevam({ ad: LEVELS[idx].name, dan: "2. aşamadan", yanlis: 2, color: THEMES[0].color }); window.__r(Engine.ctx); return; }

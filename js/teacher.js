@@ -1,4 +1,4 @@
-// Adem Hoca: 2. sınıf bölümlerinde her aşamada, yerden biraz yukarıda kendi bulutunda bekleyen yardımcı öğretmen.
+// Adem Hoca (2. sınıf) ve Tuba Hoca (3. sınıf): bölümlerde her aşamada, yerden biraz yukarıda kendi bulutunda bekleyen yardımcı öğretmen.
 // Öğrenci buluta çıkıp durunca ya da hocaya dokununca Game bir ipucu kartı açar (docs/OYUN-AKISI.md). entities.js'ten sonra yüklenir.
 (function () {
   "use strict";
@@ -142,6 +142,132 @@
     ctx.restore();
   }
 
+  // Tuba Hoca (3. sınıf): uzun boylu (~106 px), yuvarlak yüzlü, hafif balık etli kadın öğretmen. Omuz hizasında kestane saç ve yan kâkül,
+  // gül rengi bluz, lacivert etek, önü açık beyaz önlük. Duruşu ve el sallaması Adem Hoca'nınkiyle aynı yerdedir (kart, bulut, etiket).
+  function drawTuba(ctx, cx, by, t, facing, wave) {
+    var skin = "#F3CDAE", shade = "#CF9A76";
+    var hair = "#6B3B26", hairDark = "#47261A", hairLight = "#9A5E3E";
+    var coat = "#FFFFFF", coatShade = "#E3E9F0", line = "#9FADBC";
+    var blouse = "#E26D8A", blouseDark = "#B84E69", skirt = "#2E4A7D", skirtDark = "#22385F";
+    var br = Math.sin(t * 2) * 0.5; // nefes
+    ctx.save();
+    ctx.translate(cx, by);
+    ctx.scale(facing < 0 ? -1 : 1, 1);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+
+    // Ayakkabılar (bordo, düz) ve bacaklar
+    poly(ctx, [[-10, -0.4], [-10.6, -5, -5.6, -5], [-0.8, -4.8, -0.6, -0.4]], "#8C2F3C", "#5E1F28", 0.8);
+    poly(ctx, [[2, -0.4], [1.8, -5, 6.4, -5], [11.6, -4.4, 11.8, -0.4]], "#8C2F3C", "#5E1F28", 0.8);
+    poly(ctx, [[-8.6, -16], [-2.4, -16], [-2.8, -4], [-8, -4]], skin, shade, 0.8);
+    poly(ctx, [[2.4, -16], [8.6, -16], [8, -4], [2.8, -4]], skin, shade, 0.8);
+
+    // Etek: önlüğün altından görünen geniş kloş etek
+    poly(ctx, [[-12, -44], [13, -44], [18.6, -13], [9, -11.6, 1, -11.8], [-8, -11.6, -16.6, -13]], skirt, skirtDark, 1);
+
+    // Arkadaki kol
+    poly(ctx, [[-9.6, -71], [-19.4, -66, -20.6, -46], [-14, -42], [-8.6, -56]], coatShade, line);
+
+    // Bluz: dolgun gövde, yuvarlak yaka
+    poly(ctx, [[-8, -74 + br], [9, -74 + br], [16, -63, 17, -50], [16.4, -43, 13, -41], [-11, -41], [-15, -51, -8, -74 + br]], blouse);
+    ctx.strokeStyle = blouseDark; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-10, -43); ctx.quadraticCurveTo(2, -40.4, 14, -43); ctx.stroke();
+
+    // Önlük: önü açık iki parça, yanlarda geniş, dize iner
+    poly(ctx, [[-5, -75 + br], [-10.6, -74 + br, -12.6, -68], [-19.4, -56, -18.2, -42], [-17, -30, -16.6, -19], [-11, -16.6, -6, -17.6], [-6.2, -30, -7.6, -44], [-7.6, -59, -5, -75 + br]], coat, line, 1.3);
+    poly(ctx, [[5.4, -75 + br], [11, -74 + br, 13, -68], [22, -57, 21, -44], [20, -30, 17.8, -19], [14, -16.6, 9.6, -17.6], [10.4, -30, 12.4, -44], [12, -59, 5.4, -75 + br]], coat, line, 1.3);
+    poly(ctx, [[14, -65], [21, -55, 20.2, -44], [19, -30, 17.4, -19.4], [15.4, -18, 14.4, -18.2], [18.4, -40, 14, -65]], coatShade);
+    // Önlük yakaları
+    poly(ctx, [[-5, -76 + br], [-9, -67.6], [-6.8, -66], [-7.4, -64.4], [-4.6, -56], [-2.8, -67, -3.2, -75]], coat, line, 1.1);
+    poly(ctx, [[5.4, -76 + br], [9.6, -67.6], [7.6, -66], [8.4, -64.4], [8, -56], [5.6, -65, 4, -75]], coat, line, 1.1);
+    // Cep ve kalemler, alt cep, düğme
+    ctx.fillStyle = "#7A4FC4"; ctx.fillRect(-12.2, -62.6, 1.5, 5);
+    ctx.fillStyle = "#2FA36B"; ctx.fillRect(-10, -62, 1.5, 4.4);
+    ctx.strokeStyle = line; ctx.lineWidth = 1.1;
+    ctx.fillStyle = coat; ctx.fillRect(-13, -58.6, 5.6, 6); ctx.strokeRect(-13, -58.6, 5.6, 6);
+    ctx.beginPath(); ctx.moveTo(13, -33); ctx.lineTo(17.4, -34.2); ctx.stroke();
+
+    // Arkadaki elde kitap (yeşil)
+    poly(ctx, [[-23, -50], [-11, -47.5], [-13, -32], [-25, -34.5]], "#3E9A5C", "#276B3E", 1);
+    poly(ctx, [[-23, -50], [-21, -49.6], [-23, -34.1], [-25, -34.5]], "#FFF6E0");
+    ctx.fillStyle = skin; ell(ctx, -14, -39.5, 3.4, 2.9); ctx.fill();
+    ctx.strokeStyle = shade; ctx.lineWidth = 0.7; ctx.stroke();
+
+    // Boyun ve bluzun yakası
+    var hy = -90 + br * 0.5;
+    poly(ctx, [[-3.6, -80], [5.8, -80], [5.4, -73], [1, -70.6], [-3.2, -73]], shade);
+    ctx.strokeStyle = blouseDark; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(-4.4, -75); ctx.quadraticCurveTo(1, -69.4, 6.6, -75); ctx.stroke();
+    // Kolye: küçük inci
+    ctx.fillStyle = "#FFF4DC"; ell(ctx, 1.1, -71, 1.3, 1.3); ctx.fill();
+
+    // Saçın arkası: omuza inen küt kesim
+    poly(ctx, [[-12, hy + 13], [-15.6, hy + 2, -12.6, hy - 9], [-7, hy - 18.4, 2, hy - 18], [11.6, hy - 17.6, 14.2, hy - 7], [16.2, hy + 4, 13.8, hy + 13], [11, hy + 15.4], [-8.6, hy + 15.4]], hair, hairDark, 1);
+    // Yüz: yuvarlak, yanakları dolgun
+    ctx.fillStyle = skin; ell(ctx, 1.4, hy + 0.6, 10.4, 11.4); ctx.fill();
+    ctx.strokeStyle = shade; ctx.lineWidth = 0.8; ctx.stroke();
+    // Yan kâkül ve yüzün iki yanından inen saç
+    poly(ctx, [[-10, hy + 1], [-11.6, hy - 9, -4, hy - 13.4], [4, hy - 16.4, 10.6, hy - 12.6], [13.6, hy - 8.4, 12.6, hy - 0.4], [10, hy - 7.6, 5, hy - 8.4], [-1, hy - 8, -5.6, hy - 4.6], [-8.4, hy - 1.6, -10, hy + 1]], hair);
+    poly(ctx, [[-10.4, hy - 2], [-12.4, hy + 6, -10.6, hy + 13], [-8, hy + 13.4], [-9.2, hy + 6, -8.2, hy - 1]], hair);
+    poly(ctx, [[12.8, hy - 2], [14.6, hy + 6, 12.8, hy + 13], [10.4, hy + 13.4], [11.6, hy + 6, 10.8, hy - 1]], hair);
+    ctx.strokeStyle = hairLight; ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(-7.6, hy - 6); ctx.quadraticCurveTo(-3.4, hy - 12, 3, hy - 13.6);
+    ctx.moveTo(-2.4, hy - 7.4); ctx.quadraticCurveTo(2.4, hy - 11.2, 8, hy - 11);
+    ctx.stroke();
+
+    // Yanaklar, kaşlar
+    ctx.fillStyle = "rgba(232,110,110,0.34)";
+    ell(ctx, -3.6, hy + 4.6, 2.8, 2); ctx.fill();
+    ell(ctx, 8.4, hy + 4.6, 2.6, 2); ctx.fill();
+    ctx.strokeStyle = hairDark; ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(-4, hy - 3.6); ctx.quadraticCurveTo(-2, hy - 5.4, 0.2, hy - 4.2);
+    ctx.moveTo(5, hy - 4.2); ctx.quadraticCurveTo(7, hy - 5.4, 8.8, hy - 3.6);
+    ctx.stroke();
+    // Gözler ve kirpikler
+    ctx.fillStyle = "#3A2417";
+    if (Math.floor(t * 10) % 41 === 0) {
+      ctx.fillRect(-3.4, hy - 0.4, 3, 1); ctx.fillRect(5, hy - 0.4, 3, 1);
+    } else {
+      ell(ctx, -1.8, hy - 0.4, 1.5, 1.9); ctx.fill();
+      ell(ctx, 6.6, hy - 0.4, 1.5, 1.9); ctx.fill();
+      ctx.strokeStyle = "#3A2417"; ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(-3.4, hy - 1.6); ctx.lineTo(-4.4, hy - 2.6);
+      ctx.moveTo(8.2, hy - 1.6); ctx.lineTo(9.2, hy - 2.6);
+      ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      ell(ctx, -1.3, hy - 1, 0.5, 0.5); ctx.fill();
+      ell(ctx, 7.1, hy - 1, 0.5, 0.5); ctx.fill();
+    }
+    // Burun ve gülümseme
+    ctx.strokeStyle = shade; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(2.8, hy + 0.8); ctx.quadraticCurveTo(4.6, hy + 3.4, 2.2, hy + 3.6); ctx.stroke();
+    poly(ctx, [[-1.4, hy + 5.6], [2.4, hy + 7, 6.2, hy + 5.6], [5.4, hy + 9.6, 2.4, hy + 9.6], [-0.6, hy + 9.6, -1.4, hy + 5.6]], "#FFFFFF", "#C24A5A", 1.1);
+
+    // Öndeki kol: yaklaşınca el sallar
+    ctx.save();
+    ctx.translate(12.4, -67);
+    ctx.rotate(-0.16 - (wave || 0) * (2.2 + Math.sin(t * 7) * 0.25));
+    ctx.fillStyle = skin; ell(ctx, 0.3, 23, 3.3, 3.9); ctx.fill();
+    ctx.strokeStyle = shade; ctx.lineWidth = 0.7; ctx.stroke();
+    poly(ctx, [[-4.4, -1], [0, -5.4, 4.6, -1], [4.8, 20], [0.4, 21, -4.2, 20]], coat, line, 1.2);
+    ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(-4.1, 16.8); ctx.quadraticCurveTo(0.4, 17.8, 4.7, 16.8); ctx.stroke();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // Sınıfa göre öğretmen: 3. sınıf Tuba Hoca, öbürü Adem Hoca
+  function ucuncu() { return !!(window.Grades && window.Grades.current === 3); }
+  function hocaAdi() {
+    var B = window.Birlestir;
+    return B && B.hocaAdi ? B.hocaAdi(window.Grades ? window.Grades.current : 2) : NAME;
+  }
+  function ciz(ctx, cx, by, t, facing, wave) {
+    (ucuncu() ? drawTuba : drawTeacher)(ctx, cx, by, t, facing, wave);
+  }
+
   function Teacher(cx, baseY) {
     this.w = 34;
     this.h = 100;
@@ -174,12 +300,12 @@
 
   Teacher.prototype.draw = function (ctx) {
     var cx = this.x + this.w / 2;
-    drawTeacher(ctx, cx, this.baseY, this.t, this.facing, this.wave);
+    ciz(ctx, cx, this.baseY, this.t, this.facing, this.wave);
     ctx.save();
     ctx.font = "bold 14px 'Segoe UI', Arial, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    var label = "💡 " + NAME, w = ctx.measureText(label).width + 16;
-    var y = this.baseY - 128 + Math.sin(this.t * 2.4) * 2;
+    var label = "💡 " + hocaAdi(), w = ctx.measureText(label).width + 16;
+    var y = this.baseY - (ucuncu() ? 134 : 128) + Math.sin(this.t * 2.4) * 2; // Tuba Hoca'nın saçı biraz daha yüksek
     ctx.fillStyle = "rgba(39,72,127,0.95)";
     ctx.fillRect(cx - w / 2, y, w, 21);
     ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2; ctx.lineJoin = "round";
@@ -207,11 +333,12 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     var k = canvas.height / 112;
     ctx.setTransform(k, 0, 0, k, 0, 0);
-    drawTeacher(ctx, canvas.width / k / 2 - 3, 109, 1.2, 1, 0.8);
+    ciz(ctx, canvas.width / k / 2 - 3, 109, 1.2, 1, 0.8);
   }
 
   window.Entities.Teacher = Teacher;
-  window.Entities.teacherName = NAME;
+  window.Entities.teacherName = NAME; // 2. sınıfınki; sınıfa göre ad: Entities.hocaAdi()
+  window.Entities.hocaAdi = hocaAdi;
   window.Entities.placeTeachers = placeTeachers;
   window.Entities.drawTeacherPortrait = drawPortrait;
 })();

@@ -124,7 +124,8 @@ kayit = { unlocked, stars, best, sound, say, konus, canavar, sokak, tries, falls
 ```
 Birlestir.defaults()  sanitize(kayit, cihaz)  merge(a, b, cihaz)  normName(ad)  idFor(ad, sinif?) -> "2-..." | "3-..." (3. sınıf; Öğretmen hep "2-")
 Birlestir.playedOn(kayit, "YYYY-AA-GG") -> saniye
-Birlestir.HOCA_NAME                  // yardımcı öğretmen karakterinin adı
+Birlestir.HOCA_NAME                  // 2. sınıfın yardımcı öğretmeni (Adem Hoca)
+Birlestir.hocaAdi(sinif) -> ad        // 2: "Adem Hoca", 3: "Tuba Hoca"
 Birlestir.OGRETMEN_NAME  isOgretmen(ad) -> bool   // şifreli oyun girişinin adı ("Öğretmen")
 Birlestir.nextDolapT(eskiT|null, simdiMs) -> ISO   // yeni dolap seçiminin tarihi; eskiT'den en az 1 ms büyük
 Bulut.enabled  sync(ad, sinif) -> Promise("ok"|"yok"|"bekliyor"|"cihaz")  flush()  pending()
@@ -283,7 +284,7 @@ DOM butonları: `btn-left`, `btn-right`, `btn-jump` (`btn-pause` UI'dadır).
 
 `Player(x, y)`, `Enemy(x, y, fast)`, `Monster(kind, x, y, opts)`, `WordBubble(cx, cy)`, `MovingPlatform(x, y, vertical)`,
 `CrumbleBlock(x, y)`, `Flag(x, y)`, `School(x, baseY)`, `drawTurkishFlag(ctx, x, y, G, t)`,
-`Teacher(cx, baseY)`, `placeTeachers(world)`, `drawTeacherPortrait(canvas)`, `teacherName`.  `schoolName()`.
+`Teacher(cx, baseY)`, `placeTeachers(world)`, `drawTeacherPortrait(canvas)`, `teacherName` (2. sınıf), `hocaAdi()` (o anki sınıfın öğretmeni).  `schoolName()`.
 
 - Varlıklar: `x, y, w, h`, `update(dt, world)`, `draw(ctx)` (kamera uygulanmış).
 - `Player` olayları (Game okur, sıfırlar): `hurt`, `fellOut`, `jumped`, `brickBroken`, `stomped`, `crumbled`, `landed`, `grew`, `starsGot`; `setBig(bool, world)`.

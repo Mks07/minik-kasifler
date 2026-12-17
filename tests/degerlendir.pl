@@ -85,7 +85,7 @@ if ($mode eq 'test') {
   need($all =~ /^3\.sinif icerik bolumler: ok/m, "3. sınıf bölümlerinde yeterli soru yok");
   my $o3 = () = $all =~ /^3\.sinif oyna B(Z?)\d+: son=levelEnd yanlis=0 kafaVurulamayan=0 .*zaman durdu=true can=\d+\s*$/mg;
   need($o3 == 17, "3. sınıf baştan sona oynama: $o3/17");
-  need($all =~ m{^3\. sinif: veri=3/3\. Sınıf/6/17/g3school ayri bolum=true ikinci=g2school liste=2,3 giris=student/🎒 3\. Sınıf Öğrenci Girişi/true harita=map sinif=3 tema=g3school kart=17 ad=DENEME ÜÇ anahtar=true/false kod=3-/2- hoca kodu=true okul=AZİMLİ İLKOKULU cikis=menu sinif=2 tema=g2school\s*$}m, "3. sınıf girişi, kaydı ve sunucu kodu");
+  need($all =~ m{^3\. sinif: veri=3/3\. Sınıf/6/17/g3school ayri bolum=true ikinci=g2school liste=2,3 giris=student/🎒 3\. Sınıf Öğrenci Girişi/true harita=map sinif=3 tema=g3school kart=17 ad=DENEME ÜÇ anahtar=true/false kod=3-/2- hoca kodu=true okul=AZİMLİ İLKOKULU hoca=Tuba Hoca/Adem Hoca cikis=menu sinif=2 tema=g2school\s*$}m, "3. sınıf girişi, kaydı ve sunucu kodu");
   need($all =~ m{^bolume gore can: B4=$lives/true B5=$mid/true B10=$mid/true B11=$late/true B12=$late/true BZ1=$lives/true BZ2=$mid/true BZ5=$late/true\s*$}m && "$lives $mid $late" eq "10 15 20", "5+ bölümde 15, 11+ bölümde 20 can");
   need($all =~ m{^dusunce donus: sutun=1[2-6] can=-1 geri=10\.\d yerinde=true spawn=false kirik=-1/true/true canavar=true eskisi yok=true kapi=-1/true/true\s*$}m, "çukura düşünce güvenli yerden dönüş");
   need($all =~ m{^kontrol noktasi: bolum=17/17 gok=0 zayif=0 diken=0 kenar=0 disarda=0 gecince=false/true spawn=true dusus=-1/true ileri=true asama=1/true ikinci=true/true\s*$}m, "kontrol noktası");

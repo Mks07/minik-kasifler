@@ -304,8 +304,10 @@
     return (+g === 3 && !isOgretmen(name) ? "3-" : "2-") + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
   }
 
-  // İpucu veren öğretmenin ekrandaki adı (giriş adı değildir)
-  var HOCA_NAME = "Adem Hoca";
+  // İpucu veren öğretmenin ekrandaki adı (giriş adı değildir). Sınıfa göre: hocaAdi(sinif); HOCA_NAME 2. sınıfınkidir.
+  var HOCA_NAMES = { 2: "Adem Hoca", 3: "Tuba Hoca" };
+  var HOCA_NAME = HOCA_NAMES[2];
+  function hocaAdi(g) { return HOCA_NAMES[g] || HOCA_NAME; }
   // "Öğretmen" girişi: sınırsız can, her şey açık. Şifresi yalnız sunucuda: OGRETMEN_PASSWORD
   var OGRETMEN_NAME = "Öğretmen";
   function isOgretmen(name) {
@@ -314,5 +316,5 @@
   }
 
   return { defaults: defaults, sanitize: sanitize, merge: merge, total: total, normName: normName, idFor: idFor,
-           playedOn: playedOn, nextDolapT: nextDolapT, HOCA_NAME: HOCA_NAME, OGRETMEN_NAME: OGRETMEN_NAME, isOgretmen: isOgretmen };
+           playedOn: playedOn, nextDolapT: nextDolapT, HOCA_NAME: HOCA_NAME, hocaAdi: hocaAdi, OGRETMEN_NAME: OGRETMEN_NAME, isOgretmen: isOgretmen };
 });

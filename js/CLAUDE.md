@@ -15,7 +15,7 @@ Davranış: `docs/OYUN-AKISI.md`, `docs/HARITA-VE-FIZIK.md`. İmza: `CONTRACT.md
   Oyundaki harita `levels.js`'teki değildir; oradaki tema, süre ve sayılar kullanılmaz.
 - `gates[k].open` "aşama bitti" demek değildir: geçilen kapı arkadan kapanır (`closeGateBehind`). Aşama için `run.phase`'e bak.
 - Öğretmen girişinde can `Infinity`'dir: can hesabında `gidenCan` / `kalanCan` kullan, JSON'a ya da kayda yazma.
-- Adem Hoca (`HOCA_NAME`) karakterdir, "Öğretmen" (`OGRETMEN_NAME`, `isOgretmen`) şifreli oyun girişidir; `game.js`'teki `HOCA` yalnız kart başlığıdır.
+- Adem Hoca / Tuba Hoca (`hocaAdi(sinif)`) karakterdir, "Öğretmen" (`OGRETMEN_NAME`, `isOgretmen`) şifreli oyun girişidir; `game.js`'teki `hoca()` yalnız kart başlığıdır.
 - Koddaki "sentence" Harfleri Topla'da ve `fight.js`'te kelime, "token" harftir.
 - `school.js`, `entities.js`'ten sonra yüklenir ve `Entities`'e ekleme yapar.
 - `entities.js` içinde `Enemy`, `WordBubble` ve `Player` için `draw` sonradan sarmalanır

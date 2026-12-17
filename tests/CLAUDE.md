@@ -10,7 +10,7 @@ WS=740,360 bash tests/calistir.sh shot-4-sky     # başka pencere boyutu
 TEST_OUT=/yol bash tests/calistir.sh test        # başka çıktı klasörü
 ```
 
-`shot-N` içindeki **N haritadaki sıradır**, bölüm numarası değil: 3 = Z1, 4 = bölüm 3, 17 = bölüm 12. Dik telefon (döndürülmüş): sona `-dik`, `WS=500,900`.
+`shot-N` içindeki **N haritadaki sıradır**, bölüm numarası değil: 3 = Z1, 4 = bölüm 3, 17 = bölüm 12. Dik telefon (döndürülmüş): sona `-dik`, `WS=500,900`. 3. sınıfın bölümü (Tuba Hoca, 3. sınıf kelimeleri): sona `-s3` (`shot-1-teacher-s3`).
 Varsayılan çıktı: `%TEMP%/minik-kasifler-test`.
 
 Testte gerçek öğrenci adı kullanılmaz: `__srv.uydur()` `data/students2.js` yüklenir yüklenmez listeyi aynı sayıda uydurma adla değiştirir
@@ -23,7 +23,7 @@ Testte gerçek öğrenci adı kullanılmaz: `__srv.uydur()` `data/students2.js` 
 | Ekranlar | `login`, `map`, `devam`, `devambitti`, `report` (`-cok`: 24 öğrenci; `shot-3-report-cok`: tablo aşağı kaydırılmış) (2: sağa kaydırılmış), `menu`, `settings`, `pause`, `feedback`, `news` (yenilik satırı varken) |
 | Bölüm | `ground`, `tower`, `sky`, `brick`, `bonus`, `burger`, `big`, `checkpoint`, `checkpoint2`, `school`, `schoolopen`, `enter`, `flagjump`, `avatars` |
 | Sorular | `resim`, `dinle`, `harf`, `harfuzun` (en uzun kelime), `bosluk` (en uzun boşluk cümlesi), `uzunkelime` (en uzun kelimeler balonlarda; `-tr` Türkçeleri) |
-| Adem Hoca | `teacher`, `card` |
+| Adem Hoca, Tuba Hoca | `teacher`, `card` (Tuba Hoca: `-s3`) |
 | Sarmaşık | `vinebrick`, `vinegrow`, `vineclimb`, `vinetop`, `vineleft` |
 | Efekt | `senlik`, `levelend`, `levelendyeni`, `dans`; hava: `shot-1-ground` .. `shot-8-ground` |
 | Kıyafet, hayvan | `kiyafet`, `kiyafetkus`, `kiyafetbuyuk`, `kiyafettirman`, `kiyafetdans`, `hayvanlar`, `hayvan`, `yardim`, `yardimuzak`, `yardimharf` |
